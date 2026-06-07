@@ -1,0 +1,7 @@
+{
+  "name": "savePrediction",
+  "version": "1.0.0",
+  "description": "保存用户预测记录",
+  "main": "index.js",
+  "dependencies": { "wx-server-sdk": "~2.6.3" }
+}

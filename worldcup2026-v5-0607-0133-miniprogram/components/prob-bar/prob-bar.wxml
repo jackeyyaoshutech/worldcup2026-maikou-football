@@ -1,0 +1,31 @@
+<!-- prob-bar.wxml - 概率条组件模板 -->
+<view class="prob-bar">
+  <!-- 概率条 -->
+  <view class="prob-bar__track" style="height: {{barHeight}}rpx;">
+    <view class="prob-bar__segment prob-bar__segment--home" style="width: {{homeWidth}}">
+      <text wx:if="{{showPercent && homeProb >= 12}}" class="prob-bar__percent">{{homeProb}}%</text>
+    </view>
+    <view class="prob-bar__segment prob-bar__segment--draw" style="width: {{drawWidth}}">
+      <text wx:if="{{showPercent && drawProb >= 12}}" class="prob-bar__percent">{{drawProb}}%</text>
+    </view>
+    <view class="prob-bar__segment prob-bar__segment--away" style="width: {{awayWidth}}">
+      <text wx:if="{{showPercent && awayProb >= 12}}" class="prob-bar__percent">{{awayProb}}%</text>
+    </view>
+  </view>
+
+  <!-- 标签行 -->
+  <view wx:if="{{showLabel}}" class="prob-bar__labels">
+    <view class="prob-bar__label prob-bar__label--home">
+      <text>主胜</text>
+      <text wx:if="{{homeProb < 12}}" class="prob-bar__label-value">{{homeProb}}%</text>
+    </view>
+    <view class="prob-bar__label prob-bar__label--draw">
+      <text>平局</text>
+      <text wx:if="{{drawProb < 12}}" class="prob-bar__label-value">{{drawProb}}%</text>
+    </view>
+    <view class="prob-bar__label prob-bar__label--away">
+      <text>客胜</text>
+      <text wx:if="{{awayProb < 12}}" class="prob-bar__label-value">{{awayProb}}%</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,43 @@
+<!--pages/groups/groups.wxml-->
+<view class="container {{themeClass}}">
+  <view class="carousel">
+    <swiper class="swiper" indicator-dots indicator-color="rgba(255,255,255,0.3)" indicator-active-color="#c8a55e" autoplay interval="5000" circular duration="500">
+      <block wx:for="{{banners}}" wx:key="index">
+        <swiper-item>
+          <image class="carousel-img" src="{{item.img}}" mode="aspectFill" lazy-load />
+          <view class="carousel-overlay"></view>
+          <view class="carousel-cap">
+            <text class="carousel-title">{{item.t}}</text>
+            <text class="carousel-desc">{{item.d}}</text>
+          </view>
+        </swiper-item>
+      </block>
+    </swiper>
+  </view>
+
+  <view wx:for="{{groupList}}" wx:key="g" class="group-card" bindtap="onOpenGroup" data-g="{{item.g}}">
+    <view class="group-card-header">
+      <text class="group-name">{{item.g}}组</text>
+      <text class="group-detail">查看详情 ›</text>
+    </view>
+    <view class="group-table">
+      <view class="table-header">
+        <text class="th th-rank">排名</text><text class="th th-team">球队</text>
+        <text class="th th-num">场</text><text class="th th-num">胜</text><text class="th th-num">平</text><text class="th th-num">负</text>
+        <text class="th th-num">进球</text><text class="th th-num">失球</text><text class="th th-num">净胜</text><text class="th th-pts">积分</text>
+      </view>
+      <view wx:for="{{item.standings}}" wx:key="code" wx:for-item="s" class="table-row">
+        <text class="td td-rank">{{index + 1}}</text>
+        <view class="td td-team">
+          <image class="flag-small" src="{{s.flag}}" mode="aspectFill" lazy-load />
+          <text>{{s.name}}</text>
+        </view>
+        <text class="td td-num">{{s.gp}}</text><text class="td td-num">{{s.w}}</text><text class="td td-num">{{s.d}}</text><text class="td td-num">{{s.l}}</text>
+        <text class="td td-num">{{s.gf}}</text><text class="td td-num">{{s.ga}}</text><text class="td td-num">{{s.gd}}</text>
+        <text class="td td-pts pts-highlight">{{s.pts}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tips">每组前两名 + 8个最佳第三名晋级32强</view>
+</view>

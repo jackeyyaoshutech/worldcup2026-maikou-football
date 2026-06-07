@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/groups/groups",
+    "pages/schedule/schedule",
+    "pages/knockout/knockout",
+    "pages/my/my",
+    "pages/detail/detail",
+    "pages/group-detail/group-detail",
+    "pages/admin/admin"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#0b1422",
+    "navigationBarTitleText": "2026世界杯预测助手",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0b1422",
+    "backgroundColorTop": "#0b1422",
+    "backgroundColorBottom": "#0b1422"
+  },
+  "tabBar": {
+    "color": "#7b8da6",
+    "selectedColor": "#c8a55e",
+    "backgroundColor": "#101a2d",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/groups/groups",
+        "text": "积分榜",
+        "iconPath": "images/tab-groups.png",
+        "selectedIconPath": "images/tab-groups-a.png"
+      },
+      {
+        "pagePath": "pages/schedule/schedule",
+        "text": "赛程",
+        "iconPath": "images/tab-schedule.png",
+        "selectedIconPath": "images/tab-schedule-a.png"
+      },
+      {
+        "pagePath": "pages/knockout/knockout",
+        "text": "赛事信息",
+        "iconPath": "images/tab-info.png",
+        "selectedIconPath": "images/tab-info-a.png"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的",
+        "iconPath": "images/tab-my.png",
+        "selectedIconPath": "images/tab-my-a.png"
+      }
+    ]
+  },
+  "requiredPrivateInfos": ["getLocation", "chooseAddress"],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

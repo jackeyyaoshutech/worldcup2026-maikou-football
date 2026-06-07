@@ -1,0 +1,28 @@
+/* pages/knockout/knockout.wxss */
+
+/* Scorer Table */
+.scorer-table { width: 100%; }
+.sr-header, .sr-row {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 0;
+  border-bottom: 2rpx solid var(--border);
+}
+.sr-header { border-bottom-width: 4rpx; padding-top: 0; }
+.sr-th { font-size: 20rpx; color: var(--t3); font-weight: 600; }
+.sr-rank { width: 16%; text-align: center; font-size: 24rpx; font-weight: 700; color: var(--t2); }
+.sr-rank.top3 { color: var(--gold); }
+.sr-name { width: 28%; font-size: 24rpx; font-weight: 500; color: var(--text); }
+.sr-nation { width: 36%; display: flex; align-items: center; gap: 8rpx; }
+.sr-nation-text { font-size: 20rpx; color: var(--t3); }
+.sr-goals { width: 20%; text-align: left; font-size: 28rpx; font-weight: 800; color: var(--gold); }
+.sr-flag { width: 32rpx; height: 24rpx; border-radius: 4rpx; }
+
+/* Cup Ranking */
+.cup-hint { font-size: 20rpx; color: var(--t3); margin-bottom: 16rpx; }
+.cup-row { display: flex; align-items: center; padding: 20rpx 0; border-bottom: 2rpx solid var(--border); }
+.cup-rank { width: 80rpx; font-size: 26rpx; font-weight: 700; color: var(--t2); }
+.cup-team { flex: 1; display: flex; align-items: center; gap: 24rpx; }
+.cup-flag { width: 56rpx; height: 40rpx; border-radius: 6rpx; box-shadow: 0 2rpx 4rpx rgba(0,0,0,0.2); }
+.cup-name { font-size: 28rpx; font-weight: 600; color: var(--text); }
+.cup-more { text-align: center; padding: 12rpx; font-size: 20rpx; color: var(--t3); }

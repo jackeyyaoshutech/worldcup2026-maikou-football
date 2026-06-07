@@ -1,0 +1,40 @@
+<!--pages/knockout/knockout.wxml-->
+<view class="container {{themeClass}}">
+  <view class="sec-title"><view class="sec-bar"></view>赛事信息</view>
+
+  <!-- 射手榜 -->
+  <view class="card">
+    <view class="card-title">⚽ 射手榜</view>
+    <view class="scorer-table">
+      <view class="sr-header">
+        <text class="sr-th sr-rank">排名</text>
+        <text class="sr-th sr-name">球员</text>
+        <text class="sr-th sr-nation">国家</text>
+        <text class="sr-th sr-goals">进球</text>
+      </view>
+      <view wx:for="{{scorers}}" wx:key="name" class="sr-row">
+        <text class="sr-rank {{index < 3 ? 'top3' : ''}}">{{index + 1}}</text>
+        <text class="sr-name">{{item.name}}</text>
+        <view class="sr-nation">
+          <image class="sr-flag" src="{{item.flag}}" mode="aspectFill" lazy-load />
+          <text class="sr-nation-text">{{item.team}}</text>
+        </view>
+        <text class="sr-goals">{{item.goals}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 杯赛排名 -->
+  <view class="card">
+    <view class="card-title">🏆 杯赛排名</view>
+    <view class="cup-hint">48队排名逐步揭晓 · 小组赛后产生17-48名</view>
+    <view wx:for="{{cupRanking}}" wx:key="code" class="cup-row">
+      <text class="cup-rank">待定</text>
+      <view class="cup-team">
+        <image class="cup-flag" src="{{item.flag}}" mode="aspectFill" lazy-load />
+        <text class="cup-name">{{item.name}}</text>
+      </view>
+    </view>
+    <view class="cup-more">... 共48支球队</view>
+  </view>
+</view>

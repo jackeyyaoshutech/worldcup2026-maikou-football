@@ -1,0 +1,177 @@
+<!--pages/my/my.wxml-->
+<view class="container {{themeClass}}">
+  <!-- 用户信息 -->
+  <view class="card profile-card">
+    <view class="avatar">👤</view>
+    <view class="profile-info">
+      <view class="profile-name-row" bindtap="onEditNickname">
+        <text class="profile-name">{{userName}}</text>
+        <text class="profile-edit">✏️</text>
+      </view>
+      <text class="profile-sub">{{isPaid ? '已解锁全部预测 · 尊享会员' : '解锁后可查看全部预测及赔率'}}</text>
+    </view>
+  </view>
+
+  <!-- 付费卡片 -->
+  <view class="card">
+    <view wx:if="{{isPaid}}" class="paid-badge">
+      <text class="paid-icon">✅</text>
+      <view>
+        <text class="paid-title">已解锁全部预测</text>
+        <text class="paid-desc">可查看全部比赛AI预测和赔率</text>
+      </view>
+    </view>
+    <view wx:else class="pay-area">
+      <view class="pay-header">
+        <text class="pay-emoji">🔒</text>
+        <view>
+          <text class="pay-title">预测内容已锁定</text>
+          <text class="pay-desc">解锁后查看全部预测</text>
+        </view>
+      </view>
+      <button class="btn btn-block" bindtap="onPay" style="margin-top:20rpx">立即解锁 ¥6.90</button>
+      <text class="pay-note">一次付费永久解锁 · 微信支付 · 解锁后无法退还</text>
+    </view>
+  </view>
+
+  <!-- 预测统计 -->
+  <view class="card" bindtap="onShowPredDetail">
+    <view class="card-title" style="display:flex;justify-content:space-between;align-items:center">
+      <text>🎯 我的预测统计</text>
+      <text class="detail-link">查看详情 ›</text>
+    </view>
+    <view class="stat-grid">
+      <view class="stat-item">
+        <text class="stat-val">{{predTotal}}</text>
+        <text class="stat-label">我的预测</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-val green">{{predCorrect}}</text>
+        <text class="stat-label">命中</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-val gold">{{predRate}}%</text>
+        <text class="stat-label">正确率</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主题切换 -->
+  <view class="card">
+    <view class="card-title">🎨 主题配色</view>
+    <view class="theme-grid">
+      <view class="theme-item {{curTheme === 'blue' ? 'theme-active' : ''}}" bindtap="onTheme" data-theme="blue">
+        <text class="theme-icon">🏆</text>
+        <text class="theme-name">荣耀球场</text>
+      </view>
+      <view class="theme-item {{curTheme === 'red' ? 'theme-active' : ''}}" bindtap="onTheme" data-theme="red">
+        <text class="theme-icon">🔥</text>
+        <text class="theme-name">红色风暴</text>
+      </view>
+      <view class="theme-item {{curTheme === 'green' ? 'theme-active' : ''}}" bindtap="onTheme" data-theme="green">
+        <text class="theme-icon">⚽</text>
+        <text class="theme-name">绿茵传奇</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 排行榜 -->
+  <view class="card">
+    <view class="card-title" style="display:flex;justify-content:space-between;align-items:center">
+      <text>🏅 预测排行榜</text>
+      <text class="lb-subtitle">TOP 100</text>
+    </view>
+    <view wx:for="{{leaderboard}}" wx:key="openid" wx:for-item="x" class="lb-row">
+      <text class="lb-rank {{x.rank === 1 ? 'rank-gold' : x.rank === 2 ? 'rank-silver' : x.rank === 3 ? 'rank-bronze' : 'rank-normal'}}">{{x.rank === 1 ? '🥇1' : x.rank === 2 ? '🥈2' : x.rank === 3 ? '🥉3' : x.rank}}</text>
+      <text class="lb-name">{{x.nickname}}</text>
+      <view class="lb-bar">
+        <view class="lb-bar-fill {{x.rank === 1 ? 'bar-gold' : x.rank === 2 ? 'bar-silver' : x.rank === 3 ? 'bar-bronze' : 'bar-normal'}}" style="width:{{x.accuracy}}%"></view>
+      </view>
+      <text class="lb-pct {{x.rank === 1 ? 'rank-gold' : x.rank === 2 ? 'rank-silver' : x.rank === 3 ? 'rank-bronze' : 'rank-normal'}}">{{x.accuracy}}%</text>
+    </view>
+    <text class="lb-footer">* 基于真实用户预测记录 · 每15分钟更新</text>
+  </view>
+
+  <!-- 免责声明 -->
+  <view class="disclaimer" bindtap="onShowDisclaimer">
+    ⚠️ <text style="color:var(--gold);font-weight:700">免责声明</text>
+    本应用所有预测及信息仅供娱乐参考，不构成任何投注建议。一经支付解锁，无法退还。
+    <text style="text-decoration:underline;display:block;margin-top:4rpx">查看完整声明</text>
+  </view>
+
+  <view class="footer">
+    <text>2026世界杯预测助手 v3.0</text>
+    <text bindtap="onAdminTap" style="font-size:16rpx;padding:8rpx">数据来源：FIFA World Ranking · 预测仅供参考</text>
+  </view>
+</view>
+
+<!-- 支付弹窗 -->
+<view class="modal-overlay {{showPayModal ? 'modal-active' : ''}}" bindtap="onClosePayModal">
+  <view class="modal" catchtap="noop" style="text-align:center;padding:48rpx 36rpx">
+    <text class="pay-modal-emoji">💳</text>
+    <text class="pay-modal-title">正在创建订单...</text>
+    <text class="pay-modal-price">金额：¥6.90</text>
+    <view class="spinner" style="margin:32rpx auto 0"></view>
+  </view>
+</view>
+
+<!-- 预测详情弹窗 -->
+<view class="modal-overlay {{showPredModal ? 'modal-active' : ''}}" bindtap="onClosePredModal">
+  <view class="modal modal-pred" catchtap="noop">
+    <view class="modal-header">
+      <text class="modal-title">📋 预测详情</text>
+      <text class="modal-close" bindtap="onClosePredModal">✕</text>
+    </view>
+    <scroll-view scroll-y class="modal-body">
+      <view wx:if="{{predDetails.length === 0}}" class="pred-empty">还没有预测记录</view>
+      <view wx:for="{{predDetails}}" wx:key="idx" class="pred-detail-row">
+        <text class="pdr-group">{{item.group}}</text>
+        <text class="pdr-match">{{item.home}} vs {{item.away}}</text>
+        <text class="pdr-pred">{{item.predLabel}}</text>
+        <text wx:if="{{item.finished}}" class="pdr-result {{item.correct ? 'result-ok' : 'result-fail'}}">{{item.correct ? '✅' : '❌'}} {{item.score}}</text>
+        <text wx:else class="pdr-waiting">待开赛</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<!-- 昵称编辑弹窗 -->
+<view class="modal-overlay {{showNickModal ? 'modal-active' : ''}}" bindtap="onCloseNickModal">
+  <view class="modal" catchtap="noop" style="padding:48rpx 36rpx 60rpx">
+    <text class="modal-title" style="text-align:center;display:block;margin-bottom:24rpx;font-size:34rpx;font-weight:800;color:var(--gold)">设置昵称</text>
+    <text style="display:block;text-align:center;font-size:24rpx;color:var(--t2);margin-bottom:28rpx">昵称将展示在预测排行榜中</text>
+    <input class="nick-input" value="{{nickInput}}" placeholder="输入你的昵称（2-12字）" maxlength="12" bindinput="onNickInput" focus="{{showNickModal}}" />
+    <button class="btn btn-block" bindtap="onSaveNickname" style="margin-top:32rpx">保存</button>
+    <text style="display:block;text-align:center;font-size:20rpx;color:var(--t3);margin-top:16rpx" bindtap="onCloseNickModal">取消</text>
+  </view>
+</view>
+
+<!-- 免责声明页 -->
+<view class="disclaimer-page {{showDisclaimer ? 'dp-active' : ''}}">
+  <view class="dp-header">
+    <text class="dp-title">📋 免责声明</text>
+    <text class="dp-close" bindtap="onCloseDisclaimer">✕</text>
+  </view>
+  <view class="dp-content">
+    <view class="dp-section">
+      <text class="dp-s-title">一、信息仅供参考</text>
+      <text>本应用所有赛事预测及信息仅供娱乐参考，不构成任何投注建议。</text>
+    </view>
+    <view class="dp-section">
+      <text class="dp-s-title">二、虚拟物品及付费服务</text>
+      <text>一经支付解锁，无法退还。</text>
+    </view>
+    <view class="dp-section">
+      <text class="dp-s-title">三、第三方数据</text>
+      <text>赛事数据来自第三方API，不保证准确性及完整性。</text>
+    </view>
+    <view class="dp-section">
+      <text class="dp-s-title">四、合规与管辖</text>
+      <text>遵守中国法律法规。本声明受中国法律管辖。</text>
+    </view>
+    <view class="dp-section">
+      <text class="dp-s-title">五、未成年人保护</text>
+      <text>不建议未满18周岁的未成年人进行付费操作。</text>
+    </view>
+  </view>
+</view>

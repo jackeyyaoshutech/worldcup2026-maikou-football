@@ -1,0 +1,173 @@
+/* match-card.wxss - 赛程卡片组件样式 */
+
+.match-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid var(--border-color);
+  box-shadow: 0 4rpx 12rpx var(--shadow-color);
+  overflow: hidden;
+}
+
+/* 顶部 */
+.match-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.match-card__stage {
+  font-size: 24rpx;
+  color: var(--accent-gold);
+  font-weight: 500;
+}
+
+/* 中间对阵 */
+.match-card__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10rpx 0;
+}
+
+.match-card__team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 200rpx;
+}
+
+.match-card__team-flag {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background-color: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  margin-bottom: 8rpx;
+  border: 2rpx solid var(--border-color);
+  overflow: hidden;
+}
+
+.match-card__team-name {
+  font-size: 26rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: center;
+  max-width: 200rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* VS / 比分区域 */
+.match-card__vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.match-card__time {
+  font-size: 28rpx;
+  color: var(--accent-gold);
+  font-weight: bold;
+}
+
+.match-card__score {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.match-card__score--live {
+  color: var(--accent-red);
+}
+
+.match-card__score-sep {
+  font-size: 36rpx;
+  color: var(--text-secondary);
+  margin: 0 12rpx;
+}
+
+/* 底部概率条 */
+.match-card__footer {
+  margin-top: 16rpx;
+}
+
+.match-card__prob-bar {
+  display: flex;
+  height: 32rpx;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.match-card__prob-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  color: #fff;
+  transition: width 0.3s ease;
+}
+
+.match-card__prob--home {
+  background: linear-gradient(90deg, #2ecc71, #27ae60);
+}
+
+.match-card__prob--draw {
+  background: linear-gradient(90deg, #f39c12, #e67e22);
+}
+
+.match-card__prob--away {
+  background: linear-gradient(90deg, #3498db, #2980b9);
+}
+
+.match-card__prob-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6rpx;
+}
+
+.match-card__prob-label {
+  font-size: 20rpx;
+  color: var(--text-muted);
+  width: 33.33%;
+  text-align: center;
+}
+
+/* 锁定状态 */
+.match-card__lock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 0;
+  gap: 10rpx;
+}
+
+.match-card__lock-icon {
+  font-size: 28rpx;
+}
+
+.match-card__lock-text {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+/* 免费标记 */
+.match-card__free-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: linear-gradient(135deg, var(--accent-green), #27ae60);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 0 16rpx 0 12rpx;
+  font-weight: 500;
+}
