@@ -1,0 +1,174 @@
+<!--pages/schedule/schedule.wxml-->
+<view class="container {{themeClass}}">
+  <view class="sec-title"><view class="sec-bar"></view>完整赛程</view>
+
+  <!-- 筛选 -->
+  <scroll-view class="filter-tabs" scroll-x enable-flex>
+    <text
+      class="filter-tab {{filter === 'all' ? 'active' : ''}}"
+      bindtap="onFilter"
+      data-filter="all"
+    >全部</text>
+    <block wx:for="{{groupKeys}}" wx:key="*this">
+      <text
+        class="filter-tab {{filter === item ? 'active' : ''}}"
+        bindtap="onFilter"
+        data-filter="{{item}}"
+      >{{item}}组</text>
+    </block>
+  </scroll-view>
+
+  <!-- 比赛列表 -->
+  <view wx:for="{{scheduleList}}" wx:key="date" class="date-section">
+    <view class="date-divider">
+      <view class="date-divider-line"></view>
+      <text class="date-divider-text">{{item.date}}</text>
+      <view class="date-divider-line"></view>
+    </view>
+    <block wx:for="{{item.matches}}" wx:key="idx" wx:for-item="m">
+      <view class="match-card" bindtap="onOpenDetail" data-idx="{{m.idx}}">
+        <!-- 头部 -->
+        <view class="mc-top">
+          <text class="mc-group">{{m.stageLabel}}</text>
+          <text class="mc-status {{m.statusClass}}">{{m.statusText}}</text>
+        </view>
+        <!-- 主体 -->
+        <view class="mc-main">
+          <view class="mc-side">
+            <image class="mc-flag" src="{{m.homeFlag}}" mode="aspectFill" lazy-load />
+            <text class="mc-team">{{m.homeName}}</text>
+          </view>
+          <view class="mc-center">
+            <text wx:if="{{m.finished}}" class="mc-score">{{m.homeScore}}:{{m.awayScore}}</text>
+            <text wx:else class="mc-vs">VS</text>
+            <text class="mc-time">{{m.time}}</text>
+          </view>
+          <view class="mc-side">
+            <image class="mc-flag" src="{{m.awayFlag}}" mode="aspectFill" lazy-load />
+            <text class="mc-team">{{m.awayName}}</text>
+          </view>
+        </view>
+        <text class="mc-venue">📍 {{m.venue}}</text>
+
+        <!-- 锁定状态 -->
+        <view wx:if="{{m.locked}}" class="mc-lock" catchtap="onPay">🔒 解锁后查看预测分析及互动</view>
+
+        <!-- 预测概率 -->
+        <view wx:else class="mc-prob">
+          <view class="prob-item prob-h">{{m.hwp}}%<text class="prob-sub">主胜</text></view>
+          <view class="prob-item prob-d">{{m.dp}}%<text class="prob-sub">平局</text></view>
+          <view class="prob-item prob-a">{{m.awp}}%<text class="prob-sub">客胜</text></view>
+        </view>
+
+        <!-- 赔率 -->
+        <view wx:if="{{!m.locked}}" class="mc-odds">
+          <text class="odds-item">{{m.ho}}</text>
+          <text class="odds-item">{{m.ddo}}</text>
+          <text class="odds-item">{{m.ao}}</text>
+        </view>
+
+        <!-- 预测按钮 -->
+        <view wx:if="{{!m.started && !m.locked}}" class="pred-section">
+          <text class="pred-label">我的预测</text>
+          <view class="pred-btns">
+            <button class="pred-btn {{m.myPred === 'home' ? 'picked' : ''}}" catchtap="onPred" data-idx="{{m.idx}}" data-pred="home">主胜</button>
+            <button class="pred-btn {{m.myPred === 'draw' ? 'picked' : ''}}" catchtap="onPred" data-idx="{{m.idx}}" data-pred="draw">平局</button>
+            <button class="pred-btn {{m.myPred === 'away' ? 'picked' : ''}}" catchtap="onPred" data-idx="{{m.idx}}" data-pred="away">客胜</button>
+          </view>
+        </view>
+
+        <!-- 已预测状态 -->
+        <view wx:if="{{m.started && m.myPred}}" class="pred-done">
+          <text>你的预测：<text class="pred-val">{{m.myPredLabel}}</text></text>
+          <text wx:if="{{m.finished}}" class="{{m.myResult === 'correct' ? 'result-ok' : 'result-fail'}}">
+             · {{m.myResult === 'correct' ? '正确' : '错误'}}
+          </text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 淘汰赛赛程 -->
+  <view class="ko-section">
+    <view class="ko-title">🥇 32强赛（6/28 - 7/3）· 16场</view>
+    <block wx:for="{{ko32}}" wx:key="index" wx:for-item="m">
+      <view class="match-card ko-card">
+        <view class="mc-top">
+          <text class="mc-group">32强</text>
+          <text class="mc-status su">待定</text>
+        </view>
+        <view class="mc-main">
+          <view class="mc-side"><text class="mc-team">{{m.home}}</text></view>
+          <view class="mc-center">
+            <text class="mc-vs">VS</text>
+            <text class="mc-time">{{m.date}}</text>
+          </view>
+          <view class="mc-side"><text class="mc-team">{{m.away}}</text></view>
+        </view>
+        <text class="mc-venue">📍 {{m.venue}}</text>
+        <view class="mc-lock" bindtap="onPay">🔒 解锁后查看预测分析及互动</view>
+      </view>
+    </block>
+
+    <view class="ko-title">🥈 16强赛（7/4 - 7/7）· 8场</view>
+    <block wx:for="{{ko16}}" wx:key="index" wx:for-item="m">
+      <view class="match-card ko-card">
+        <view class="mc-top"><text class="mc-group">16强</text><text class="mc-status su">待定</text></view>
+        <view class="mc-main">
+          <view class="mc-side"><text class="mc-team">{{m.home}}</text></view>
+          <view class="mc-center"><text class="mc-vs">VS</text><text class="mc-time">{{m.date}}</text></view>
+          <view class="mc-side"><text class="mc-team">{{m.away}}</text></view>
+        </view>
+        <text class="mc-venue">📍 {{m.venue}}</text>
+        <view class="mc-lock" bindtap="onPay">🔒 解锁后查看预测分析及互动</view>
+      </view>
+    </block>
+
+    <view class="ko-title">🏅 1/4决赛（7/9 - 7/11）· 4场</view>
+    <block wx:for="{{koQf}}" wx:key="index" wx:for-item="m">
+      <view class="match-card ko-card">
+        <view class="mc-top"><text class="mc-group">8强</text><text class="mc-status su">待定</text></view>
+        <view class="mc-main">
+          <view class="mc-side"><text class="mc-team">{{m.home}}</text></view>
+          <view class="mc-center"><text class="mc-vs">VS</text><text class="mc-time">{{m.date}}</text></view>
+          <view class="mc-side"><text class="mc-team">{{m.away}}</text></view>
+        </view>
+        <text class="mc-venue">📍 {{m.venue}}</text>
+        <view class="mc-lock" bindtap="onPay">🔒 解锁后查看预测分析及互动</view>
+      </view>
+    </block>
+
+    <view class="ko-title">🔥 半决赛（7/14 - 7/15）· 2场</view>
+    <block wx:for="{{koSf}}" wx:key="index" wx:for-item="m">
+      <view class="match-card ko-card">
+        <view class="mc-top"><text class="mc-group">半决赛</text><text class="mc-status su">待定</text></view>
+        <view class="mc-main">
+          <view class="mc-side"><text class="mc-team">{{m.home}}</text></view>
+          <view class="mc-center"><text class="mc-vs">VS</text><text class="mc-time">{{m.date}}</text></view>
+          <view class="mc-side"><text class="mc-team">{{m.away}}</text></view>
+        </view>
+        <text class="mc-venue">📍 {{m.venue}}</text>
+        <view class="mc-lock" bindtap="onPay">🔒 解锁后查看预测分析及互动</view>
+      </view>
+    </block>
+
+    <view class="ko-title ko-final">🏆 季军赛 · 决赛</view>
+    <block wx:for="{{koFinal}}" wx:key="index" wx:for-item="m" wx:for-index="i">
+      <view class="match-card ko-card">
+        <view class="mc-top">
+          <text class="mc-group">{{i === 0 ? '季军赛' : '🏆 决赛'}}</text>
+          <text class="mc-status su">待定</text>
+        </view>
+        <view class="mc-main">
+          <view class="mc-side"><text class="mc-team">{{m.home}}</text></view>
+          <view class="mc-center">
+            <text class="mc-vs {{i === 1 ? 'final-vs' : ''}}">{{i === 1 ? '🏆 VS' : 'VS'}}</text>
+            <text class="mc-time">{{m.date}}</text>
+          </view>
+          <view class="mc-side"><text class="mc-team">{{m.away}}</text></view>
+        </view>
+        <text class="mc-venue">📍 {{m.venue}}</text>
+      </view>
+    </block>
+  </view>
+</view>

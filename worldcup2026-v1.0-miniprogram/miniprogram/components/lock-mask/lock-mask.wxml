@@ -1,0 +1,17 @@
+<!-- lock-mask.wxml - 锁定遮罩组件模板 -->
+<view wx:if="{{show}}" class="lock-mask" catchtap="onTapMask">
+  <view class="lock-mask__content">
+    <!-- 锁图标 -->
+    <view class="lock-mask__icon">
+      <text class="lock-mask__lock-emoji">🔒</text>
+    </view>
+    <!-- 提示文字 -->
+    <text class="lock-mask__text">{{text}}</text>
+    <!-- 解锁按钮 -->
+    <button
+      wx:if="{{showButton}}"
+      class="lock-mask__btn"
+      catchtap="onTapUnlock"
+    >{{buttonText}}</button>
+  </view>
+</view>

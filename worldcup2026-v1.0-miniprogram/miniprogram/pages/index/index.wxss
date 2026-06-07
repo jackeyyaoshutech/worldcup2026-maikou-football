@@ -1,0 +1,132 @@
+/* index.wxss - 赛程列表页样式 */
+
+/* 顶部标题 */
+.header {
+  text-align: center;
+  padding: 30rpx 0 20rpx;
+}
+
+.header__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.header__icon {
+  font-size: 44rpx;
+}
+
+.header__text {
+  font-size: 40rpx;
+  font-weight: bold;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header__subtitle {
+  font-size: 24rpx;
+  color: var(--text-muted);
+  margin-top: 8rpx;
+  display: block;
+}
+
+/* Tab导航 */
+.tabs {
+  white-space: nowrap;
+  margin-bottom: 20rpx;
+  padding: 0 4rpx;
+}
+
+.tabs__item {
+  display: inline-block;
+  padding: 14rpx 28rpx;
+  margin-right: 12rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  background-color: var(--bg-card);
+  border: 1rpx solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.tabs__item--active {
+  color: #0a1628;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+  border-color: var(--accent-gold);
+  font-weight: bold;
+}
+
+/* 日期分组 */
+.date-group__header {
+  display: flex;
+  align-items: center;
+  margin: 24rpx 0 16rpx;
+  gap: 20rpx;
+}
+
+.date-group__line {
+  flex: 1;
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+}
+
+.date-group__label {
+  font-size: 26rpx;
+  color: var(--accent-gold);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* 加载动画 */
+.loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+  gap: 20rpx;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid var(--border-color);
+  border-top-color: var(--accent-gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: var(--text-muted);
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 40rpx;
+}
+
+.empty-state__icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-state__text {
+  font-size: 30rpx;
+  color: var(--text-secondary);
+  margin-bottom: 10rpx;
+}
+
+.empty-state__hint {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}

@@ -1,0 +1,88 @@
+<!--pages/detail/detail.wxml-->
+<scroll-view scroll-y class="container {{themeClass}}" wx:if="{{match}}">
+  <!-- 比赛对阵 -->
+  <view class="match-header">
+    <view class="mh-top">
+      <text class="mh-stage">{{match.stageLabel}}</text>
+      <text class="mh-status {{match.statusClass}}">{{match.statusText}}</text>
+    </view>
+    <view class="mh-teams">
+      <view class="mh-side">
+        <image class="mh-flag" src="{{match.homeFlag}}" mode="aspectFill" lazy-load />
+        <text class="mh-name">{{match.homeName}}</text>
+      </view>
+      <view class="mh-center">
+        <text wx:if="{{match.finished}}" class="mh-score">{{match.homeScore}}:{{match.awayScore}}</text>
+        <text wx:else class="mh-vs">VS</text>
+        <text class="mh-time">{{match.dateTime}}</text>
+      </view>
+      <view class="mh-side">
+        <image class="mh-flag" src="{{match.awayFlag}}" mode="aspectFill" lazy-load />
+        <text class="mh-name">{{match.awayName}}</text>
+      </view>
+    </view>
+    <text class="mh-venue">📍 {{match.venue}}</text>
+  </view>
+
+  <!-- AI 预测 -->
+  <view class="card">
+    <view class="card-title">📊 AI实力预测</view>
+    <block wx:if="{{match.locked}}">
+      <view class="locked-area">
+        <text class="locked-emoji">🔒</text>
+        <text class="locked-text">付费解锁查看完整预测分析</text>
+        <button class="btn" bindtap="onPay">解锁全部预测 ¥6.9</button>
+      </view>
+    </block>
+    <block wx:else>
+      <!-- 概率条 -->
+      <view class="prob-bar">
+        <view class="prob-seg prob-seg-h" style="width:{{match.hwp}}%">{{match.hwp}}%</view>
+        <view class="prob-seg prob-seg-d" style="width:{{match.dp}}%">{{match.dp}}%</view>
+        <view class="prob-seg prob-seg-a" style="width:{{match.awp}}%">{{match.awp}}%</view>
+      </view>
+      <!-- 推荐 -->
+      <view class="rec-badge">
+        <text class="rec-label">系统推荐</text>
+        <text class="rec-value">{{match.recLabel}}</text>
+      </view>
+      <!-- 模型说明 -->
+      <view class="model-note">
+        <text class="model-note-b">模型：</text>基于FIFA排名Sigmoid模型+东道主5%加成+联合会系数+顶级球队因子
+      </view>
+      <!-- 赔率 -->
+      <view class="card" style="margin-top:16rpx">
+        <view class="card-title">💰 赔率数据</view>
+        <view class="odds-table">
+          <view class="odds-row odds-header-row">
+            <text class="odds-cell">主胜</text>
+            <text class="odds-cell">平局</text>
+            <text class="odds-cell">客胜</text>
+          </view>
+          <view class="odds-row">
+            <text class="odds-cell odds-val">{{match.ho}}</text>
+            <text class="odds-cell odds-val">{{match.ddo}}</text>
+            <text class="odds-cell odds-val">{{match.ao}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 比赛信息 -->
+  <view class="card">
+    <view class="card-title">ℹ️ 比赛信息</view>
+    <view class="info-row">
+      <text class="info-key">阶段</text>
+      <text class="info-val">{{match.stageLabel}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-key">时间</text>
+      <text class="info-val">{{match.dateTime}}</text>
+    </view>
+    <view class="info-row" wx:if="{{match.venueRaw}}">
+      <text class="info-key">场馆</text>
+      <text class="info-val">{{match.venueRaw}}</text>
+    </view>
+  </view>
+</scroll-view>

@@ -1,0 +1,65 @@
+sequenceDiagram
+    participant U as 用户
+    participant App as app.js
+    participant Auth as auth.js
+    participant CF_login as 云函数:login
+    participant CF_matches as 云函数:getMatches
+    participant IndexPage as 赛程列表页
+    participant DetailPage as 比赛详情页
+    participant CF_detail as 云函数:getMatchDetail
+    participant Pay as payment.js
+    participant CF_pay as 云函数:pay
+    participant WXPay as 微信支付
+    participant CF_cb as 云函数:payCallback
+    participant DB as 云数据库
+
+    Note over U,DB: 启动&登录流程
+    U->>App: 冷启动
+    App->>Auth: login()
+    Auth->>CF_login: wx.cloud.callFunction
+    CF_login->>DB: upsert users集合
+    CF_login-->>Auth: {openid, is_paid}
+    Auth-->>App: 缓存至globalData
+
+    Note over U,DB: 赛程列表流程
+    App->>IndexPage: 路由跳转
+    IndexPage->>CF_matches: getMatches({stage, date})
+    CF_matches->>DB: 查询matches集合
+    DB-->>CF_matches: Match[]
+    CF_matches-->>IndexPage: {code:0, data:matches}
+    IndexPage-->>U: 渲染赛程卡片列表
+
+    Note over U,DB: 比赛详情&权限校验
+    U->>IndexPage: 点击比赛卡片
+    IndexPage->>DetailPage: navigateTo({matchId})
+    DetailPage->>CF_detail: getMatchDetail({match_id, openid})
+    CF_detail->>DB: 查询match + 校验用户付费状态
+    CF_detail-->>DetailPage: {match, is_locked}
+    alt is_locked = false
+        DetailPage-->>U: 显示完整概率赔率
+    else is_locked = true
+        DetailPage-->>U: 显示锁定遮罩
+    end
+
+    Note over U,DB: 付费解锁流程
+    U->>DetailPage: 点击"解锁全部预测 9.9元"
+    DetailPage->>Pay: requestPayment()
+    Pay->>CF_pay: 调用pay云函数
+    CF_pay->>WXPay: 统一下单API
+    WXPay-->>CF_pay: prepay_id
+    CF_pay-->>Pay: 支付参数
+    Pay->>WXPay: wx.requestPayment(params)
+    WXPay-->>U: 调起支付界面
+    U->>WXPay: 完成支付
+    WXPay->>CF_cb: 异步回调payCallback
+    CF_cb->>DB: 更新users.is_paid=true
+    CF_cb-->>WXPay: 200 OK
+    WXPay-->>Pay: success回调
+    Pay-->>DetailPage: 刷新页面
+    DetailPage-->>U: 显示完整预测数据
+
+    Note over U,DB: 定时同步流程（后台）
+    CF_matches->>CF_matches: cron触发 0 */5 * * * *
+    CF_matches->>DB: 更新match状态/比分
+    DB-->>CF_matches: updated count
+    CF_matches->>DB: 触发calcPrediction

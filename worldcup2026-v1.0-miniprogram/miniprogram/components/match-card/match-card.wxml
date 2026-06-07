@@ -1,0 +1,71 @@
+<!-- match-card.wxml - 赛程卡片组件模板 -->
+<view class="match-card" bindtap="onTapCard">
+  <!-- 顶部：阶段 + 状态 -->
+  <view class="match-card__header">
+    <text class="match-card__stage">{{stageLabel}}</text>
+    <text class="status-tag {{statusClass}}">{{statusLabel}}</text>
+  </view>
+
+  <!-- 中间：两队对阵 -->
+  <view class="match-card__body">
+    <!-- 主队 -->
+    <view class="match-card__team match-card__team--home">
+      <view class="match-card__team-flag">{{match.home_team}}</view>
+      <text class="match-card__team-name">{{match.home_team}}</text>
+    </view>
+
+    <!-- VS / 比分 -->
+    <view class="match-card__vs">
+      <block wx:if="{{match.status === 'finished'}}">
+        <text class="match-card__score">{{match.home_score}}</text>
+        <text class="match-card__score-sep">:</text>
+        <text class="match-card__score">{{match.away_score}}</text>
+      </block>
+      <block wx:elif="{{match.status === 'live'}}">
+        <text class="match-card__score match-card__score--live">{{match.home_score || 0}}</text>
+        <text class="match-card__score-sep">:</text>
+        <text class="match-card__score match-card__score--live">{{match.away_score || 0}}</text>
+      </block>
+      <block wx:else>
+        <text class="match-card__time">{{matchTime}}</text>
+      </block>
+    </view>
+
+    <!-- 客队 -->
+    <view class="match-card__team match-card__team--away">
+      <view class="match-card__team-flag">{{match.away_team}}</view>
+      <text class="match-card__team-name">{{match.away_team}}</text>
+    </view>
+  </view>
+
+  <!-- 底部：概率条 / 锁定提示 -->
+  <view class="match-card__footer">
+    <block wx:if="{{!isLocked}}">
+      <view class="match-card__prob-bar">
+        <view class="match-card__prob-item match-card__prob--home" style="width: {{homeWinProb}}%">
+          <text wx:if="{{homeWinProb >= 15}}">{{homeWinProb}}%</text>
+        </view>
+        <view class="match-card__prob-item match-card__prob--draw" style="width: {{drawProb}}%">
+          <text wx:if="{{drawProb >= 15}}">{{drawProb}}%</text>
+        </view>
+        <view class="match-card__prob-item match-card__prob--away" style="width: {{awayWinProb}}%">
+          <text wx:if="{{awayWinProb >= 15}}">{{awayWinProb}}%</text>
+        </view>
+      </view>
+      <view class="match-card__prob-labels">
+        <text class="match-card__prob-label">胜</text>
+        <text class="match-card__prob-label">平</text>
+        <text class="match-card__prob-label">胜</text>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="match-card__lock">
+        <text class="match-card__lock-icon">🔒</text>
+        <text class="match-card__lock-text">付费解锁查看预测</text>
+      </view>
+    </block>
+  </view>
+
+  <!-- 免费标记 -->
+  <view wx:if="{{match.is_free}}" class="match-card__free-tag">免费</view>
+</view>

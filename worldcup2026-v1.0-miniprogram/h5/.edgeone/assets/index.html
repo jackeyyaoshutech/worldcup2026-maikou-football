@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2026世界杯预测助手</title>
+<style>
+:root {
+--bg:#0b1422; --bg2:#101a2d; --card:#131e35; --cardh:#172647;
+--text:#e2e8f4; --t2:#7b8da6; --t3:#4a5a78;
+--gold:#c8a55e; --goldL:#dbb96a; --accent:#e8923a;
+--g1:#2ecc71; --g2:#e67e22; --g3:#3498db; --border:#1e3254; --b2:#2a4070;
+}
+.th-red{--bg:#faf5f0;--bg2:#f0e8dd;--card:#fff;--cardh:#fdf8f2;--text:#1a0a08;--t2:#5c3a2a;--t3:#8a6a50;--gold:#c0392b;--goldL:#e74c3c;--accent:#d35400;--border:#e0d0c0;--b2:#d0bca8}
+.th-green{--bg:#f2f7f2;--bg2:#e4efe4;--card:#fff;--cardh:#f8fcf8;--text:#0a1a0a;--t2:#3a5a3a;--t3:#6a8a6a;--gold:#1e8449;--goldL:#27ae60;--accent:#145a32;--border:#c8dcc8;--b2:#b0c8b0}
+.th-purple{display:none}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ===== CAROUSEL ===== */
+.carousel{position:relative;width:100%;height:180px;overflow:hidden;border-radius:10px;margin-bottom:12px}
+.carousel__track{display:flex;height:100%;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.carousel__slide{min-width:100%;height:100%;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.carousel__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.carousel__overlay{position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(11,20,34,.9))}
+.carousel__caption{position:relative;z-index:1;padding:16px 14px;color:#fff;width:100%}
+.carousel__title{font-size:15px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.7);margin-bottom:4px}
+.carousel__desc{font-size:11px;color:rgba(255,255,255,.8);text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.carousel__dots{position:absolute;bottom:10px;right:14px;display:flex;gap:6px;z-index:2}
+.carousel__dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:all .3s}
+.carousel__dot--active{background:var(--gold);width:20px;border-radius:4px}
+.carousel__nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:rgba(0,0,0,.4);color:#fff;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.carousel__nav:hover{background:rgba(0,0,0,.7)}
+.carousel__nav--prev{left:8px}.carousel__nav--next{right:8px}
+@media(min-width:500px){.carousel{height:240px;border-radius:12px}}
+
+/* ===== TAB BAR ===== */
+.tab-bar{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom);height:56px}
+.tab-bar__item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);font-size:10px;transition:all .2s;gap:2px}
+.tab-bar__item--active{color:var(--gold)}.tab-bar__icon{font-size:20px}
+.page{display:none;padding:12px 10px 80px;min-height:100vh}.page--active{display:block}
+
+/* Group card */
+.group-card{background:linear-gradient(180deg,#152038 0%,#101a2d 100%);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:8px;cursor:pointer;transition:all .15s}
+.group-card:hover{border-color:var(--b2)}
+.group-card__h{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid rgba(200,165,94,.15);background:rgba(200,165,94,.03)}
+.group-card__name{font-size:16px;font-weight:800;color:var(--gold);letter-spacing:1px}
+.group-card__arrow{color:var(--t3);font-size:14px}
+.group-card__st{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px}
+.group-card__st .w-team{width:38%}.group-card__st .w-num{width:7.5%}.group-card__st .w-pts{width:8%}
+.group-card__st th{text-align:center;padding:5px 2px;color:var(--t3);font-weight:500;border-bottom:1px solid var(--border);font-size:10px}
+.group-card__st td{text-align:center;padding:7px 2px;border-bottom:1px solid var(--border);font-size:12px;vertical-align:middle;color:var(--text)}
+.group-card__st .tname{padding:7px 4px 7px 10px;text-align:left;font-weight:500;display:flex;align-items:center;gap:8px}
+.group-card__st .pts{font-weight:700;color:var(--gold)}
+.group-card__st .top2{color:var(--g1)}.group-card__st .top3c{color:var(--g3)}
+.group-card__st img.flag{width:24px;height:17px;border-radius:3px;object-fit:cover;flex-shrink:0;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+
+/* Filters */
+.ft{display:flex;gap:4px;padding:2px 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:wrap}
+.ft::-webkit-scrollbar{display:none}
+.ft__tab{flex-shrink:0;padding:4px 12px;border-radius:14px;font-size:12px;cursor:pointer;background:var(--card);color:var(--t2);border:1px solid var(--border);font-weight:500}
+.ft__tab--active{background:linear-gradient(135deg,var(--gold),var(--accent));color:#101a2d;border-color:var(--gold);font-weight:700}
+
+/* Match card */
+.match-c{background:linear-gradient(180deg,#152038 0%,#101a2d 100%);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer;transition:all .15s}
+.match-c:hover{border-color:var(--b2)}
+.match-c__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.match-c__group{font-size:10px;color:var(--gold);background:rgba(200,165,94,.1);padding:2px 10px;border-radius:10px;font-weight:600}
+.match-c__status{padding:2px 8px;border-radius:6px;font-size:10px;font-weight:500}.s-up{background:rgba(52,152,219,.12);color:var(--g3)}.s-live{background:rgba(231,76,60,.12);color:#e74c3c;animation:pulse 1.5s infinite}.s-fin{background:rgba(142,168,173,.12);color:#8ea8ad}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.65}}
+.match-c__main{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.match-c__side{width:32%;display:flex;flex-direction:column;align-items:center;gap:5px}
+.match-c__flag{width:38px;height:28px;border-radius:3px;object-fit:cover;border:1px solid rgba(255,255,255,.08)}
+.match-c__tname{font-size:13px;font-weight:600;text-align:center;line-height:1.2}
+.match-c__center{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:56px}
+.match-c__score{font-size:20px;font-weight:800}.match-c__score.live{color:#e74c3c}.match-c__vs{font-size:14px;font-weight:800;color:var(--gold)}
+.match-c__time{font-size:10px;color:var(--t2)}
+.match-c__venue{font-size:9px;color:var(--t3);margin-top:6px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.match-c__prob{margin-top:8px;display:flex;gap:2px;font-size:10px}.match-c__prob>div{flex:1;text-align:center;padding:3px 2px;border-radius:4px;color:var(--text)}
+.match-c__prob .h{color:var(--g1);font-weight:700;font-size:12px}.match-c__prob .h small,.match-c__prob .d small,.match-c__prob .a small{display:block;font-weight:400;font-size:9px;color:var(--t3)}
+.match-c__prob .d{color:var(--g2);font-weight:700;font-size:12px}.match-c__prob .a{color:var(--g3);font-weight:700;font-size:12px}
+.match-c__lock{text-align:center;color:var(--t2);font-size:11px;padding:6px;margin-top:6px;background:rgba(200,165,94,.04);border:1px dashed rgba(200,165,94,.15);border-radius:6px}
+.date-d{display:flex;align-items:center;gap:8px;padding:8px 0 6px;margin-bottom:4px}
+.date-d__line{flex:1;height:1px;background:var(--border)}.date-d__text{font-size:12px;color:var(--gold);font-weight:600;white-space:nowrap}
+
+/* Group detail modal */
+.gd-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.gd-modal--active{display:flex}
+.gd-content{background:var(--bg2);width:100%;max-width:500px;max-height:92vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:14px 10px 24px;animation:su .25s ease}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.gd-close{text-align:right;font-size:20px;cursor:pointer;color:var(--t2);padding:2px 6px;position:sticky;top:0;z-index:1}
+.gd-title{font-size:18px;font-weight:800;color:var(--gold);text-align:center;margin-bottom:12px;letter-spacing:2px}
+.gd-st{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12px;margin-bottom:12px}
+.gd-st th{text-align:center;padding:6px 3px;color:var(--t3);font-weight:600;border-bottom:2px solid var(--border);font-size:10px}
+.gd-st td{padding:8px 3px;text-align:center;border-bottom:1px solid var(--border);color:var(--text)}
+.gd-st .tn{text-align:left;display:flex;align-items:center;gap:6px;font-weight:500;padding-left:4px}
+.gd-st img.flag{width:20px;height:15px;border-radius:2px;object-fit:cover;flex-shrink:0}
+.gd-st .advance{color:var(--g1);font-weight:700}
+.gd-sect{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px}
+.gd-sect__t{font-size:14px;font-weight:700;margin-bottom:8px}
+.gd-match{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid rgba(30,50,84,.4);font-size:11px}
+.gd-match:last-child{border-bottom:none}.gd-match__flag{width:22px;height:16px;border-radius:2px;object-fit:cover;flex-shrink:0}
+.gd-match__t{flex:1;font-weight:500}.gd-match__tr{flex:1;text-align:right;font-weight:500}
+.gd-match__s{font-weight:800;font-size:13px;min-width:36px;text-align:center}
+.gd-match__date{color:var(--t3);font-size:10px;min-width:36px;text-align:center}
+.gd-note{font-size:9px;color:var(--t3);text-align:center;padding:8px}
+
+/* KO */
+.ko-card{background:linear-gradient(180deg,#152038 0%,#101a2d 100%);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:8px}
+.ko-card__title{font-size:14px;font-weight:700;color:var(--gold);margin-bottom:10px}
+.ko-card__matches{display:flex;flex-direction:column;gap:6px}
+.ko-match{display:flex;align-items:center;gap:8px;font-size:11px;padding:6px 0;border-bottom:1px solid rgba(30,50,84,.4)}
+.ko-match:last-child{border-bottom:none}.ko-match__date{color:var(--accent);font-weight:600;font-size:10px;min-width:50px}
+.ko-match__teams{flex:1}.ko-match__venue{color:var(--t3);font-size:10px;white-space:nowrap}
+
+/* My */
+.m-card{background:linear-gradient(180deg,#152038 0%,#101a2d 100%);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:8px}
+.stat-g{display:flex;gap:8px}.stat-i{flex:1;text-align:center;padding:12px 8px;background:var(--card);border-radius:8px;border:1px solid var(--border)}.stat-i__v{font-size:24px;font-weight:800;display:block}.stat-i__v.g{color:var(--g1)}.stat-i__v.o{color:var(--gold)}.stat-i__l{font-size:10px;color:var(--t2);margin-top:2px}
+.profile{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#152038 0%,#101a2d 100%);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:8px}.profile__avatar{width:50px;height:50px;border-radius:50%;background:var(--cardh);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}.profile__name{font-size:16px;font-weight:700}.profile__id{font-size:11px;color:var(--t2)}
+
+/* Detail modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;display:none;align-items:flex-end;justify-content:center}.modal-overlay--active{display:flex}
+.modal{background:var(--bg2);width:100%;max-width:500px;max-height:92vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:16px 12px 24px;animation:su .25s ease}
+.modal-close{position:sticky;top:0;text-align:right;font-size:22px;cursor:pointer;color:var(--t2);z-index:1;padding:2px 4px}
+.dh{text-align:center;padding:8px 0 12px}.dh__top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.dh__stage{font-size:12px;color:var(--gold);font-weight:600}
+.dh__vs{display:flex;align-items:center;justify-content:center;gap:12px}.dh__team{text-align:center;width:90px}.dh__flag{width:52px;height:38px;border-radius:4px;object-fit:cover;border:2px solid rgba(200,165,94,.3)}.dh__name{font-size:15px;font-weight:700;margin-top:5px}.dh__rank{font-size:10px;color:var(--t3)}.dh__mid{text-align:center;min-width:40px}.dh__score{font-size:28px;font-weight:800}.dh__vs-text{font-size:16px;font-weight:800;color:var(--gold)}.dh__time{font-size:11px;color:var(--t2);margin-top:3px}.dh__venue{font-size:11px;color:var(--t3);text-align:center;margin-top:8px;padding:6px 12px;background:rgba(255,255,255,.03);border-radius:6px;display:inline-block}
+
+.card-i{background:linear-gradient(180deg,#152038 0%,#101a2d 100%);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:8px}.card-i__title{display:flex;align-items:center;gap:6px;margin-bottom:10px;font-size:14px;font-weight:700}
+.pbar{display:flex;height:28px;border-radius:6px;overflow:hidden;margin:8px 0}.pbar__h{background:var(--g1);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;min-width:30px}.pbar__d{background:var(--g2)}.pbar__a{background:var(--g3)}.pbar__d,.pbar__a{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;min-width:20px}
+.pleg{display:flex;gap:10px;justify-content:center;font-size:10px;color:var(--t2);margin-top:6px}.pleg s{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:2px}.pleg .h{background:var(--g1)}.pleg .d{background:var(--g2)}.pleg .a{background:var(--g3)}
+.rec-r{display:flex;align-items:center;gap:8px;padding:10px;background:rgba(200,165,94,.06);border-radius:8px;border:1px solid rgba(200,165,94,.15);margin-top:8px}.rec-r__l{font-size:11px;color:var(--t2)}.rec-r__b{padding:3px 12px;background:linear-gradient(135deg,var(--gold),var(--accent));color:#101a2d;border-radius:12px;font-size:12px;font-weight:700}
+.od-table{width:100%}.od-table td{text-align:center;padding:5px 0;font-size:11px}.od-table tr:first-child td{color:var(--t2);border-bottom:1px solid var(--border)}.od-table .ov{font-size:15px;font-weight:700;color:var(--text)}
+.pd-note{font-size:10px;color:var(--t2);margin-top:8px;line-height:1.5;padding:8px;background:rgba(255,255,255,.02);border-radius:6px}.pd-note b{color:var(--gold)}
+.btn{background:linear-gradient(135deg,var(--gold),var(--accent));color:#101a2d;border:none;border-radius:20px;padding:8px 22px;font-weight:700;font-size:13px;cursor:pointer;display:inline-block;text-align:center}.btn:hover{opacity:.9}.btn--b{width:100%;padding:11px}
+.ii{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px}.ii:last-child{border:none}.ii__l{color:var(--t2)}
+.ftr{text-align:center;padding:16px 0 8px;font-size:10px;color:var(--t3);line-height:1.6}
+.disc-fixed{display:none}
+.disc-fixed span{color:var(--gold)}.disc-modal{margin-top:12px;padding:10px 12px;background:rgba(200,165,94,.06);border:1px solid rgba(200,165,94,.15);border-radius:8px;font-size:9px;color:var(--t3);text-align:center;line-height:1.5}
+.disc-note{margin-top:8px;padding:12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;font-size:10px;color:var(--t3);line-height:1.6;text-align:center}
+.pred-btns{display:flex;gap:3px;margin-top:6px}.pred-btns button{flex:1;padding:4px 2px;border-radius:5px;border:1px solid var(--border);background:var(--card);color:var(--text2);font-size:10px;cursor:pointer;transition:all .15s;font-weight:500}.pred-btns button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}.pred-btns button:disabled{opacity:.35;cursor:default}.pred-btns button.picked{background:rgba(200,165,94,.15);border-color:var(--gold);color:var(--gold);font-weight:700}.dsc-page{position:fixed;inset:0;background:var(--bg);z-index:300;overflow-y:auto;padding:20px 16px 80px;display:none;line-height:1.8;font-size:13px}.dsc-page--active{display:block}
+.theme-picker{display:flex;gap:8px;margin-top:4px}.theme-card{flex:1;padding:12px 6px 10px;border-radius:10px;border:2px solid var(--border);cursor:pointer;text-align:center;font-size:11px;font-weight:600;transition:all .2s;color:var(--t2);background:var(--card)}.theme-card--active{border-color:var(--gold);color:var(--gold);transform:scale(1.03);box-shadow:0 2px 12px rgba(200,165,94,.15)}.theme-card:hover{border-color:var(--b2)}.theme-card__icon{font-size:22px;display:block;margin-bottom:4px;width:32px;height:32px;border-radius:50%;margin:0 auto 6px;line-height:32px}.th-blue-icon{background:linear-gradient(135deg,#0b1422,#1a3050);border:2px solid #c8a55e}.th-red-icon{background:linear-gradient(135deg,#c0392b,#e74c3c);border:2px solid #a93226}.th-green-icon{background:linear-gradient(135deg,#1e8449,#27ae60);border:2px solid #145a32}.theme-card__dot{display:none}
+
+/* Update badge */
+.update-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;color:var(--g1);background:rgba(46,204,113,.1);padding:2px 8px;border-radius:8px;margin-left:8px}
+.update-badge__dot{width:5px;height:5px;border-radius:50%;background:var(--g1)}
+
+@media(min-width:500px){.page{max-width:500px;margin:0 auto}.modal,.gd-content{border-radius:16px;margin:20px}.modal-overlay,.gd-modal{align-items:center}}
+</style>
+</head>
+<body>
+
+<div class="disc-fixed"></div>
+<div class="tab-bar">
+<div class="tab-bar__item tab-bar__item--active" data-page="groups"><span class="tab-bar__icon">📊</span><span>赛事信息</span></div>
+<div class="tab-bar__item" data-page="schedule"><span class="tab-bar__icon">📅</span><span>赛程</span></div>
+<div class="tab-bar__item" data-page="knockout"><span class="tab-bar__icon">🏟️</span><span>淘汰赛</span></div>
+<div class="tab-bar__item" data-page="my"><span class="tab-bar__icon">👤</span><span>我的</span></div>
+</div>
+
+<!-- ===== GROUPS ===== -->
+<div id="page-groups" class="page page--active">
+<div class="carousel" id="banner"></div>
+<div id="groups-list"></div>
+<div style="margin-top:8px;font-size:10px;color:var(--t3);text-align:center">每组前两名 + 8个最佳第三名晋级32强 · <span id="data-status"></span></div>
+</div>
+
+<!-- ===== SCHEDULE ===== -->
+<div id="page-schedule" class="page">
+<div style="font-size:14px;font-weight:700;color:var(--text);padding:4px 0 12px;display:flex;align-items:center;gap:6px"><span style="width:4px;height:18px;background:var(--gold);border-radius:2px;display:inline-block"></span>📅 完整赛程 · 72场小组赛</div>
+<div class="ft" id="filter-tabs"></div>
+<div id="schedule-list"></div>
+</div>
+
+<!-- ===== KNOCKOUT ===== -->
+<div id="page-knockout" class="page">
+<div style="font-size:14px;font-weight:700;color:var(--text);padding:4px 0 12px;display:flex;align-items:center;gap:6px"><span style="width:4px;height:18px;background:var(--gold);border-radius:2px;display:inline-block"></span>🏟️ 淘汰赛对阵图</div>
+<div id="knockout-content"></div>
+</div>
+
+<!-- ===== MY ===== -->
+<div id="page-my" class="page">
+<div class="profile"><div class="profile__avatar">👤</div><div><div class="profile__name">访客用户</div><div class="profile__id">Web版 · 完整功能请使用小程序</div></div></div>
+<div class="m-card" id="pay-card"></div>
+<div class="m-card"><div style="font-size:14px;font-weight:700;margin-bottom:10px">🎯 我的预测统计</div><div class="stat-g" id="stat-g"><div class="stat-i"><span class="stat-i__v" id="s-pred">0</span><span class="stat-i__l">我的预测</span></div><div class="stat-i"><span class="stat-i__v g" id="s-ok">0</span><span class="stat-i__l">命中</span></div><div class="stat-i"><span class="stat-i__v o" id="s-pct">0%</span><span class="stat-i__l">正确率</span></div></div></div>
+<div class="m-card" id="pred-list-card" style="display:none"><div style="font-size:14px;font-weight:700;margin-bottom:10px">📋 预测详情</div><div id="pred-list"></div></div>
+<div class="m-card"><div style="font-size:14px;font-weight:700;margin-bottom:10px">🎨 主题配色</div><div class="theme-picker" id="theme-picker"></div></div>
+<div class="disc-note">⚠️ <b style="color:var(--gold)">免责声明</b><br>本应用所有预测及信息仅供娱乐参考，不构成任何投注建议。一经支付解锁，无法退还。未成年人请在监护人指导下使用。<br><span style="cursor:pointer;text-decoration:underline" onclick="showDisc()">查看完整声明</span></div>
+<div class="ftr"><div>2026世界杯预测助手 v2.3</div><div>数据来源：FIFA World Ranking (2026.04) · 预测仅供参考</div><div id="update-info"></div></div>
+</div>
+
+<!-- MATCH DETAIL MODAL -->
+<div id="modal" class="modal-overlay"><div class="modal" id="modal-content"></div></div>
+<!-- GROUP DETAIL MODAL -->
+<div id="gd-modal" class="gd-modal"><div class="gd-content" id="gd-content"></div></div>
+<div id="dsc-page" class="dsc-page"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span style="font-size:18px;font-weight:800;color:var(--gold)">📋 免责声明</span><span style="font-size:24px;cursor:pointer;color:var(--t2)" onclick="hideDisc()">✕</span></div><div class="card-i" style="line-height:1.8;font-size:12px;color:var(--t2)"><p style="margin-bottom:12px"><b style="color:var(--gold)">一、信息仅供参考</b><br>本应用提供的所有赛事预测、赔率数据、AI分析结果仅供娱乐参考，<b>不构成任何形式的投注建议、投资建议或决策依据</b>。</p><p style="margin-bottom:12px"><b style="color:var(--gold)">二、虚拟物品及付费服务</b><br><b>一经支付解锁，无法退还。</b>请用户在支付前仔细确认。</p><p style="margin-bottom:12px"><b style="color:var(--gold)">三、第三方数据</b><br>赛事数据可能来自第三方API，不对准确性、完整性或时效性作保证。</p><p style="margin-bottom:12px"><b style="color:var(--gold)">四、合规与管辖</b><br>遵守中华人民共和国法律法规。用户不得利用本应用从事赌博、诈骗等违法活动。本声明受中国法律管辖。</p><p style="margin-bottom:12px"><b style="color:var(--gold)">五、未成年人保护</b><br>不建议未满18周岁的未成年人进行付费操作。</p><p><b style="color:var(--gold)">六、知识产权</b><br>国旗图片来源于flagcdn.com，赛事图片来源于Unsplash，均为免费可商用资源。</p><p style="margin-top:16px;text-align:center;color:var(--t3);font-size:10px">2026世界杯预测助手 · 最后更新：2026-05-29</p></div></div>
+
+<script>
+// ===== CONSTANTS =====
+const flagImg=code=>`https://flagcdn.com/w80/${code.toLowerCase()}.png`;
+const TEAMS={MEX:{name:'墨西哥',flag:flagImg('mx'),rank:15,conf:'CONCACAF',host:true},CZE:{name:'捷克',flag:flagImg('cz'),rank:41,conf:'UEFA'},RSA:{name:'南非',flag:flagImg('za'),rank:60,conf:'CAF'},KOR:{name:'韩国',flag:flagImg('kr'),rank:25,conf:'AFC'},CAN:{name:'加拿大',flag:flagImg('ca'),rank:30,conf:'CONCACAF',host:true},BIH:{name:'波黑',flag:flagImg('ba'),rank:52,conf:'UEFA'},QAT:{name:'卡塔尔',flag:flagImg('qa'),rank:35,conf:'AFC'},SUI:{name:'瑞士',flag:flagImg('ch'),rank:14,conf:'UEFA'},BRA:{name:'巴西',flag:flagImg('br'),rank:6,conf:'CONMEBOL'},MAR:{name:'摩洛哥',flag:flagImg('ma'),rank:8,conf:'CAF'},HAI:{name:'海地',flag:flagImg('ht'),rank:83,conf:'CONCACAF'},SCO:{name:'苏格兰',flag:flagImg('gb-sct'),rank:47,conf:'UEFA'},USA:{name:'美国',flag:flagImg('us'),rank:16,conf:'CONCACAF',host:true},PAR:{name:'巴拉圭',flag:flagImg('py'),rank:64,conf:'CONMEBOL'},AUS:{name:'澳大利亚',flag:flagImg('au'),rank:24,conf:'AFC'},TUR:{name:'土耳其',flag:flagImg('tr'),rank:42,conf:'UEFA'},GER:{name:'德国',flag:flagImg('de'),rank:10,conf:'UEFA'},CUW:{name:'库拉索',flag:flagImg('cw'),rank:81,conf:'CONCACAF'},CIV:{name:'科特迪瓦',flag:flagImg('ci'),rank:33,conf:'CAF'},ECU:{name:'厄瓜多尔',flag:flagImg('ec'),rank:28,conf:'CONMEBOL'},NED:{name:'荷兰',flag:flagImg('nl'),rank:7,conf:'UEFA'},JPN:{name:'日本',flag:flagImg('jp'),rank:17,conf:'AFC'},SWE:{name:'瑞典',flag:flagImg('se'),rank:39,conf:'UEFA'},TUN:{name:'突尼斯',flag:flagImg('tn'),rank:40,conf:'CAF'},BEL:{name:'比利时',flag:flagImg('be'),rank:9,conf:'UEFA'},EGY:{name:'埃及',flag:flagImg('eg'),rank:29,conf:'CAF'},IRN:{name:'伊朗',flag:flagImg('ir'),rank:18,conf:'AFC'},NZL:{name:'新西兰',flag:flagImg('nz'),rank:95,conf:'OFC'},ESP:{name:'西班牙',flag:flagImg('es'),rank:2,conf:'UEFA'},CPV:{name:'佛得角',flag:flagImg('cv'),rank:70,conf:'CAF'},KSA:{name:'沙特',flag:flagImg('sa'),rank:57,conf:'AFC'},URU:{name:'乌拉圭',flag:flagImg('uy'),rank:13,conf:'CONMEBOL'},FRA:{name:'法国',flag:flagImg('fr'),rank:1,conf:'UEFA'},SEN:{name:'塞内加尔',flag:flagImg('sn'),rank:21,conf:'CAF'},IRQ:{name:'伊拉克',flag:flagImg('iq'),rank:61,conf:'AFC'},NOR:{name:'挪威',flag:flagImg('no'),rank:44,conf:'UEFA'},ARG:{name:'阿根廷',flag:flagImg('ar'),rank:3,conf:'CONMEBOL'},ALG:{name:'阿尔及利亚',flag:flagImg('dz'),rank:36,conf:'CAF'},AUT:{name:'奥地利',flag:flagImg('at'),rank:23,conf:'UEFA'},JOR:{name:'约旦',flag:flagImg('jo'),rank:68,conf:'AFC'},POR:{name:'葡萄牙',flag:flagImg('pt'),rank:5,conf:'UEFA'},COD:{name:'刚果(金)',flag:flagImg('cd'),rank:51,conf:'CAF'},UZB:{name:'乌兹别克',flag:flagImg('uz'),rank:62,conf:'AFC'},COL:{name:'哥伦比亚',flag:flagImg('co'),rank:15,conf:'CONMEBOL'},ENG:{name:'英格兰',flag:flagImg('gb-eng'),rank:4,conf:'UEFA'},CRO:{name:'克罗地亚',flag:flagImg('hr'),rank:11,conf:'UEFA'},GHA:{name:'加纳',flag:flagImg('gh'),rank:65,conf:'CAF'},PAN:{name:'巴拿马',flag:flagImg('pa'),rank:53,conf:'CONCACAF'}};
+const GROUPS={A:['MEX','CZE','RSA','KOR'],B:['CAN','BIH','QAT','SUI'],C:['BRA','MAR','HAI','SCO'],D:['USA','PAR','AUS','TUR'],E:['GER','CUW','CIV','ECU'],F:['NED','JPN','SWE','TUN'],G:['BEL','EGY','IRN','NZL'],H:['ESP','CPV','KSA','URU'],I:['FRA','SEN','IRQ','NOR'],J:['ARG','ALG','AUT','JOR'],K:['POR','COD','UZB','COL'],L:['ENG','CRO','GHA','PAN']};
+const VENUES={azteca:'墨西哥城·阿兹特克',akron:'瓜达拉哈拉·阿克伦',toronto:'多伦多·BMO球场',la:'洛杉矶·SoFi',boston:'波士顿·吉列球场',vancouver:'温哥华·BC Place',ny:'纽约·大都会人寿',sf:'旧金山·李维斯',philly:'费城·林肯金融',houston:'休斯顿·NRG',dallas:'达拉斯·AT&T',monterrey:'蒙特雷·BBVA',miami:'迈阿密·硬石',atlanta:'亚特兰大·梅赛德斯',seattle:'西雅图·流明',kc:'堪萨斯城·箭头'};
+
+let isPaid=localStorage.getItem('wc2026_paid')==='true',activePage='groups',schedFilter='all';
+let matchesData=[],standingsData={},dataLoaded=false;
+function name(t){return(TEAMS[t]||{}).name||t}function flag(t){return(TEAMS[t]||{}).flag||''}
+function fmt(d){const[m,d2]=d.split('-');return m+'/'+d2}function fmtTime(m){return(m.time_bj||fmt(m.date)+' 待定').replace('(当地时间) / ','').replace('(+1)','')}const WDAYS={0:'周日',1:'周一',2:'周二',3:'周三',4:'周四',5:'周五',6:'周六'};
+function fmtDate(d){const[m,d2]=d.split('-');const bj=new Date(2026,m-1,d2);return m+'月'+d2+'日 '+WDAYS[bj.getDay()]}
+function scls(s){return s==='live'?'s-live':s==='finished'?'s-fin':'s-up'}function stxt(s){return s==='live'?'🔴进行中':s==='finished'?'已结束':'未开始'}
+function stageL(g){return(g>='A'&&g<='L')?g+'组':'淘汰赛'}function recL(r){return r==='home'?'主胜':r==='draw'?'平局':'客胜'}
+function isL(m,i){return!m.is_free&&!isPaid&&i>2}
+
+// ===== CAROUSEL =====
+const CAROUSEL_SLIDES=[
+{img:'https://images.unsplash.com/photo-1551958219-acbc608c6377?w=800&h=400&fit=crop&q=80',title:'🏆 2026世界杯 · 6月11日开幕',desc:'48支球队 · 104场巅峰对决 · 美加墨三国联合主办'},
+{img:'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&h=400&fit=crop&q=80',title:'🇫🇷 法国队 · 世界排名第1',desc:'姆巴佩领衔高卢雄鸡冲击第三座大力神杯'},
+{img:'https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?w=800&h=400&fit=crop&q=80',title:'⭐ 阿根廷 · 卫冕冠军出征',desc:'梅西最后一届世界杯，潘帕斯雄鹰能否再创辉煌？'},
+{img:'https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?w=800&h=400&fit=crop&q=80',title:'🏟️ 16座场馆 · 横跨3国',desc:'决赛：纽约大都会人寿球场 · 82,500座'},
+];
+let carouselIdx=0,carouselTimer=null;
+function buildCarousel(){
+document.getElementById('banner').innerHTML=`
+<div class="carousel__track" id="carousel-track">${CAROUSEL_SLIDES.map(s=>`<div class="carousel__slide"><img class="carousel__img" src="${s.img}" alt="" loading="lazy"><div class="carousel__overlay"></div><div class="carousel__caption"><div class="carousel__title">${s.title}</div><div class="carousel__desc">${s.desc}</div></div></div>`).join('')}</div>
+<div class="carousel__dots">${CAROUSEL_SLIDES.map((_,i)=>`<span class="carousel__dot${i===0?' carousel__dot--active':''}" data-idx="${i}"></span>`).join('')}</div>
+<button class="carousel__nav carousel__nav--prev" onclick="prevSlide()">‹</button><button class="carousel__nav carousel__nav--next" onclick="nextSlide()">›</button>`;
+document.querySelectorAll('.carousel__dot').forEach(d=>d.addEventListener('click',function(){goSlide(parseInt(this.dataset.idx))}));
+startAutoSlide();
+}
+function goSlide(i){carouselIdx=i;document.getElementById('carousel-track').style.transform=`translateX(-${carouselIdx*100}%)`;document.querySelectorAll('.carousel__dot').forEach((d,j)=>d.classList.toggle('carousel__dot--active',j===carouselIdx));}
+function nextSlide(){goSlide((carouselIdx+1)%CAROUSEL_SLIDES.length)}function prevSlide(){goSlide((carouselIdx-1+CAROUSEL_SLIDES.length)%CAROUSEL_SLIDES.length)}
+function startAutoSlide(){clearInterval(carouselTimer);carouselTimer=setInterval(nextSlide,5000);}
+
+// ===== DATA LOADING =====
+async function loadData(){
+try{const r=await fetch('data/matches.json');const d=await r.json();matchesData=d.matches||[];standingsData=d.standings||{};dataLoaded=true;
+document.getElementById('data-status').innerHTML=`<span class="update-badge"><span class="update-badge__dot"></span>已更新：${new Date(d.last_updated).toLocaleString('zh-CN')}</span>`;
+document.getElementById('update-info').textContent='数据更新：'+new Date(d.last_updated).toLocaleString('zh-CN');
+renderAll();
+}catch(e){console.error('Data load failed:',e);document.getElementById('data-status').textContent='⚠️ 数据加载失败，请刷新';}
+}
+
+function renderAll(){buildCarousel();renderGroups();renderSchedule();renderMy();}
+
+// ===== GROUPS =====
+function calcStandings(g){
+if(standingsData[g])return standingsData[g];
+const teams={};GROUPS[g].forEach(t=>{teams[t]={code:t,name:name(t),rank:TEAMS[t].rank,pts:0,gf:0,ga:0,gp:0,w:0,d:0,l:0}});
+matchesData.filter(m=>m.group===g&&m.status==='finished'&&m.home_score!=null).forEach(m=>{
+const h=teams[m.home],a=teams[m.away];h.gp++;a.gp++;h.gf+=m.home_score;h.ga+=m.away_score;a.gf+=m.away_score;a.ga+=m.home_score;
+if(m.home_score>m.away_score){h.pts+=3;h.w++;a.l++}else if(m.away_score>m.home_score){a.pts+=3;a.w++;h.l++}else{h.pts+=1;a.pts+=1;h.d++;a.d++}});
+return Object.values(teams).sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);
+}
+
+function renderGroups(){
+document.getElementById('groups-list').innerHTML='ABCDEFGHIJKL'.split('').map(g=>{
+const st=calcStandings(g);
+return`<div class="group-card" onclick="openGroup('${g}')"><div class="group-card__h"><span class="group-card__name">${g}组</span><span class="group-card__arrow">查看详情 ›</span></div>
+<table class="group-card__st"><thead><tr><th class="w-team">球队</th><th class="w-num">场</th><th class="w-num">胜</th><th class="w-num">平</th><th class="w-num">负</th><th class="w-num">进球</th><th class="w-num">失球</th><th class="w-num">净胜</th><th class="w-pts">积分</th></tr></thead>
+<tbody>${st.map((s,i)=>`<tr><td class="tname w-team"><img class="flag" src="${flag(s.code)}" alt="" loading="lazy" onerror="this.style.display='none'">${s.name}</td><td class="w-num">${s.gp}</td><td class="w-num">${s.w}</td><td class="w-num">${s.d}</td><td class="w-num">${s.l}</td><td class="w-num">${s.gf}</td><td class="w-num">${s.ga}</td><td class="w-num">${s.gf-s.ga>=0?'+':''}${s.gf-s.ga}</td><td class="w-pts pts">${s.pts}</td></tr>`).join('')}</tbody></table></div>`;
+}).join('');
+}
+
+function openGroup(g){
+const st=calcStandings(g);
+let html=`<div class="gd-close" onclick="closeGroup()">✕</div><div class="gd-title">${g}组</div>
+<div class="gd-sect" style="padding:8px"><table class="gd-st"><thead><tr><th>#</th><th class="w-team">球队</th><th class="w-num">场</th><th class="w-num">胜</th><th class="w-num">平</th><th class="w-num">负</th><th class="w-num">进球</th><th class="w-num">失球</th><th class="w-num">净胜</th><th class="w-pts">积分</th></tr></thead>
+<tbody>${st.map((s,i)=>`<tr><td class="${i<2?'advance':''}">${i+1}</td><td class="tn"><img class="flag" src="${flag(s.code)}" alt="" loading="lazy" onerror="this.style.display='none'">${s.name}</td><td class="w-num">${s.gp}</td><td class="w-num">${s.w}</td><td class="w-num">${s.d}</td><td class="w-num">${s.l}</td><td class="w-num">${s.gf}</td><td class="w-num">${s.ga}</td><td class="w-num">${s.gf-s.ga>=0?'+':''}${s.gf-s.ga}</td><td class="w-pts pts">${s.pts}</td></tr>`).join('')}</tbody></table></div>`;
+html+=`<div class="gd-sect"><div class="gd-sect__t">⚽ 组内赛程</div>`;
+matchesData.filter(m=>m.group===g).forEach(m=>{
+const hs=m.home_score,as=m.away_score,hasScore=m.status==='finished'||(hs!=null);
+html+=`<div class="gd-match"><span class="gd-match__date">${fmtDate(m.date)} ${(m.time_bj||'').replace('(当地时间) / ','').replace('(+1)','')}</span><img class="gd-match__flag" src="${flag(m.home)}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="gd-match__t">${name(m.home)}</span><span class="gd-match__s">${hasScore?`${hs} - ${as}`:'VS'}</span><span class="gd-match__tr">${name(m.away)}</span><img class="gd-match__flag" src="${flag(m.away)}" alt="" loading="lazy" onerror="this.style.display='none'"></div>`;
+});
+html+=`</div><div class="gd-note">赛事尚未开始，所有数据将在比赛结束后自动更新</div>`;
+document.getElementById('gd-content').innerHTML=html;
+document.getElementById('gd-modal').classList.add('gd-modal--active');document.body.style.overflow='hidden';
+}
+function closeGroup(){document.getElementById('gd-modal').classList.remove('gd-modal--active');document.body.style.overflow='';}
+
+// ===== SCHEDULE =====
+let userPredictions=JSON.parse(localStorage.getItem('wc2026_preds')||'{}');
+function getUserPred(id){return userPredictions[id]||null}
+function makePred(id,pick){userPredictions[id]=pick;localStorage.setItem('wc2026_preds',JSON.stringify(userPredictions));renderSchedule();renderMy();}
+function getUserPredStats(){let total=0,correct=0;Object.entries(userPredictions).forEach(([id,pick])=>{const m=matchesData.find(x=>x.id===id);if(m&&m.status==='finished'&&m.home_score!=null){total++;const hs=m.home_score,as=m.away_score;if((pick==='home'&&hs>as)||(pick==='draw'&&hs===as)||(pick==='away'&&as>hs))correct++;}else if(m&&m.status!=='finished')total++;});return{total,correct,pct:total?Math.round(correct/total*100):0};}
+function renderSchedule(){
+const el=document.getElementById('schedule-list');
+let list=schedFilter==='all'?matchesData:matchesData.filter(m=>m.group===schedFilter);
+if(!list.length){el.innerHTML='<div style="text-align:center;padding:40px;color:var(--t3)">暂无赛事数据</div>';return}
+const grps={};list.forEach((m,i)=>{const d=fmtDate(m.date);if(!grps[d])grps[d]=[];grps[d].push({...m,idx:i})});
+el.innerHTML=Object.keys(grps).sort().map(d=>`<div class="date-d"><div class="date-d__line"></div><span class="date-d__text">${d}</span><div class="date-d__line"></div></div>${grps[d].map(m=>renderMatchCard(m)).join('')}`).join('');
+}
+function renderMatchCard(m){const locked=isL(m,m.idx),h=TEAMS[m.home],a=TEAMS[m.away],hs=m.home_score,as=m.away_score,finished=m.status==='finished'&&hs!=null,started=m.status!=='upcoming'||(hs!=null);const pred=m.prediction||{};const up=getUserPred(m.id);let pbtns='';if(!started){const pk=(k)=>'pred-btns button'+(up===k?' picked':'');pbtns=`<div style="font-size:10px;color:var(--t3);margin-top:6px;display:flex;align-items:center;gap:4px"><span style="color:var(--gold)">🎯 我的预测</span></div><div class="pred-btns"><button class="${pk('home')}" onclick="event.stopPropagation();makePred('${m.id}','home')">主胜</button><button class="tie ${pk('draw')}" onclick="event.stopPropagation();makePred('${m.id}','draw')">平局</button><button class="${pk('away')}" onclick="event.stopPropagation();makePred('${m.id}','away')">客胜</button></div>`;}else if(up){pbtns=`<div style="margin-top:6px;font-size:10px;text-align:center;color:var(--t3)">你的预测：<b style="color:var(--gold)">${recL(up)}</b>`;if(finished){const ok=(up==='home'&&hs>as)||(up==='draw'&&hs===as)||(up==='away'&&as>hs);pbtns+=` · 结果：<span style="color:${ok?'var(--g1)':'#e74c3c'}">${ok?'✅正确':'❌错误'}</span>`}pbtns+='</div>';}return`<div class="match-c" onclick="openDetail(${m.idx})"><div class="match-c__top"><span class="match-c__group">${stageL(m.group)}</span><span class="match-c__status ${scls(m.status)}">${stxt(m.status)}</span></div><div class="match-c__main"><div class="match-c__side"><img class="match-c__flag" src="${h.flag}" alt="" loading="lazy" onerror="this.style.display='none'"><div class="match-c__tname">${h.name}</div></div><div class="match-c__center">${finished?`<span class="match-c__score">${hs}:${as}</span>`:`<span class="match-c__vs">VS</span>`}<span class="match-c__time">${fmtTime(m)}</span></div><div class="match-c__side"><img class="match-c__flag" src="${a.flag}" alt="" loading="lazy" onerror="this.style.display='none'"><div class="match-c__tname">${a.name}</div></div></div><div class="match-c__venue">📍 ${VENUES[m.venue]||m.venue}</div>${locked?`<div class="match-c__lock">🔒 付费解锁预测分析</div>`:`<div class="match-c__prob"><div class="h">${pred.home_win_prob||0}%<small>主胜</small></div><div class="d">${pred.draw_prob||0}%<small>平局</small></div><div class="a">${pred.away_win_prob||0}%<small>客胜</small></div></div>`}${pbtns}</div>`;}
+
+// ===== KNOCKOUT =====
+function renderKnockout(){document.getElementById('knockout-content').innerHTML=`<div class="ko-card"><div class="ko-card__title">🥇 32强赛（6/28 - 7/3）· 16场</div><div class="ko-card__matches">${[['6/28','A2 vs B2','洛杉矶'],['6/29','E1 vs 最佳第3','波士顿'],['6/29','F1 vs C2','蒙特雷'],['6/29','C1 vs F2','休斯顿'],['6/30','I1 vs 最佳第3','纽约'],['6/30','E2 vs I2','达拉斯'],['6/30','A1 vs 最佳第3','墨西哥城'],['7/1','L1 vs 最佳第3','亚特兰大'],['7/1','D1 vs 最佳第3','旧金山'],['7/1','G1 vs 最佳第3','西雅图'],['7/2','K2 vs L2','多伦多'],['7/2','H1 vs J2','洛杉矶'],['7/2','B1 vs 最佳第3','温哥华'],['7/3','J1 vs H2','迈阿密'],['7/3','K1 vs 最佳第3','堪萨斯城'],['7/3','D2 vs G2','达拉斯']].map(m=>`<div class="ko-match"><span class="ko-match__date">${m[0]}</span><span class="ko-match__teams">${m[1]}</span><span class="ko-match__venue">${m[2]}</span></div>`).join('')}</div></div><div class="ko-card"><div class="ko-card__title">🥈 16强 · 1/4决赛 · 半决赛</div><div style="font-size:11px;color:var(--t2);line-height:1.8">16强：7/4-7/7 (8场) · 1/4决赛：7/9-7/11 (4场) · 半决赛：7/14-7/15</div></div><div class="ko-card" style="border-color:rgba(200,165,94,.3)"><div class="ko-card__title" style="font-size:16px">🏆 季军赛（7/18）· 决赛（7/19）</div><div style="font-size:11px;color:var(--t2);line-height:1.8">季军赛：迈阿密 · 决赛：<b style="color:var(--gold)">纽约 · 大都会人寿球场</b></div></div>`;}
+
+// ===== DETAIL MODAL =====
+function openDetail(idx){
+const m=matchesData[idx];if(!m)return;const locked=isL(m,idx),h=TEAMS[m.home],a=TEAMS[m.away],pred=m.prediction||{};
+let predHTML='';
+if(locked){predHTML=`<div style="text-align:center;padding:18px;color:var(--t2)"><div style="font-size:32px;margin-bottom:8px">🔒</div><div style="font-size:12px;margin-bottom:10px">付费解锁查看完整预测分析<br><span style="font-size:10px;opacity:.7">一次付费永久解锁 · 无法退还</span></div><button class="btn" onclick="simPay()">解锁全部预测 ¥9.9</button></div>`;}
+else{predHTML=`<div class="pbar"><div class="pbar__h" style="width:${pred.home_win_prob||33}%">${pred.home_win_prob||33}%</div><div class="pbar__d" style="width:${pred.draw_prob||34}%">${pred.draw_prob||34}%</div><div class="pbar__a" style="width:${pred.away_win_prob||33}%">${pred.away_win_prob||33}%</div></div><div class="pleg"><s class="h"></s>主胜 <s class="d"></s>平局 <s class="a"></s>客胜</div><div class="rec-r"><span class="rec-r__l">系统推荐</span><span class="rec-r__b">⭐ ${recL(pred.recommendation||'home')}</span></div>
+<div class="pd-note"><b>分析模型：</b>基于FIFA排名差距Sigmoid模型+东道主5%加成+联合会系数+顶级球队因子<br><b>数据来源：</b>FIFA World Ranking (2026年4月更新)</div>
+<div class="card-i" style="margin-top:8px"><div class="card-i__title"><span>💰</span>赔率数据</div><table class="od-table"><tr><td>主胜</td><td>平局</td><td>客胜</td></tr><tr><td class="ov">${pred.home_odds||'-'}</td><td class="ov">${pred.draw_odds||'-'}</td><td class="ov">${pred.away_odds||'-'}</td></tr></table></div>`;}
+
+const hs=m.home_score,as=m.away_score,finished=m.status==='finished'&&hs!=null;
+document.getElementById('modal-content').innerHTML=`<div class="modal-close" onclick="closeModal()">✕</div>
+<div class="dh"><div class="dh__top"><span class="dh__stage">${stageL(m.group)}</span><span class="match-c__status ${scls(m.status)}" style="font-size:11px">${stxt(m.status)}</span></div>
+<div class="dh__vs"><div class="dh__team"><img class="dh__flag" src="${h.flag}" alt="" loading="lazy" onerror="this.style.display='none'"><div class="dh__name">${h.name}</div><div class="dh__rank">FIFA #${h.rank}</div></div><div class="dh__mid">${finished?`<span class="dh__score">${hs}:${as}</span>`:`<span class="dh__vs-text">VS</span>`}<div class="dh__time">${fmtTime(m)}</div></div><div class="dh__team"><img class="dh__flag" src="${a.flag}" alt="" loading="lazy" onerror="this.style.display='none'"><div class="dh__name">${a.name}</div><div class="dh__rank">FIFA #${a.rank}</div></div></div>
+<div class="dh__venue">📍 ${VENUES[m.venue]||m.venue}</div></div>
+<div class="card-i"><div class="card-i__title"><span>📊</span>AI实力预测</div>${predHTML}</div>
+<div class="card-i"><div class="card-i__title"><span>ℹ️</span>比赛信息</div><div class="ii"><span class="ii__l">阶段</span>${stageL(m.group)}</div><div class="ii"><span class="ii__l">时间</span>${fmtDate(m.date)} ${(m.time_bj||'').replace('(当地时间) / ','').replace('(+1)','')}</div>${m.venue?`<div class="ii"><span class="ii__l">场馆</span>${VENUES[m.venue]||m.venue}</div>`:''}</div>
+<div class="disc-modal">⚠️ <b style="color:var(--gold)">免责声明</b>：AI预测基于历史数据和算法模型，仅供参考娱乐，不构成任何投注建议。理性观赛，健康生活。</div>`;
+document.getElementById('modal').classList.add('modal-overlay--active');document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal').classList.remove('modal-overlay--active');document.body.style.overflow='';}
+function simPay(){
+if(!confirm('⚠️ 确认解锁全部预测\n\n· 支付金额：¥9.90\n· 一经支付解锁，无法退还\n· 解锁后可查看全部104场比赛的AI预测及赔率\n\n是否确认支付？'))return;
+isPaid=true;localStorage.setItem('wc2026_paid','true');closeModal();renderSchedule();renderMy();alert('🎉 解锁成功！现在可以查看全部比赛的AI预测了')}
+
+// ===== MY =====
+function renderMy(){
+const ps=getUserPredStats();
+document.getElementById('pay-card').innerHTML=isPaid?`<div style="display:flex;align-items:center;gap:10px;padding:6px 0"><span style="font-size:28px">✅</span><div><div style="font-size:15px;font-weight:700">已解锁全部预测</div><div style="font-size:11px;color:var(--t2)">可查看全部比赛AI预测和赔率</div></div></div>`:`<div style="display:flex;align-items:center;gap:10px;padding:6px 0"><span style="font-size:28px">🔒</span><div><div style="font-size:15px;font-weight:700">预测内容已锁定</div><div style="font-size:11px;color:var(--t2)">解锁后查看全部预测</div></div></div><button class="btn btn--b" onclick="simPay()" style="margin-top:10px">立即解锁 ¥9.90</button><div style="font-size:10px;color:var(--t3);margin-top:8px;line-height:1.5">💡 支付说明：一次付费永久解锁 · 支持微信支付 · 解锁后无法退还 · 解锁全部104场比赛预测</div>`;
+document.getElementById('s-pred').textContent=ps.total;
+document.getElementById('s-ok').textContent=ps.correct;
+document.getElementById('s-pct').textContent=ps.pct+'%';
+// Prediction detail list
+const entries=Object.entries(userPredictions).sort(([a],[b])=>a.localeCompare(b));
+const plEl=document.getElementById('pred-list'),plc=document.getElementById('pred-list-card');
+if(entries.length){plc.style.display='';let html='';entries.forEach(([id,pick])=>{const m=matchesData.find(x=>x.id===id);if(!m)return;const hs=m.home_score,as=m.away_score,fin=m.status==='finished'&&hs!=null;let cls='',mark='?';if(fin){const ok=(pick==='home'&&hs>as)||(pick==='draw'&&hs===as)||(pick==='away'&&as>hs);cls=ok?'color:var(--g1)':'color:#e74c3c';mark=ok?'✅':'❌';}
+let statTag='<span style="color:var(--g3);font-size:10px">待开赛</span>';if(fin)statTag=`<span style="${cls};font-size:10px">${mark} ${name(m.home)} ${hs}:${as} ${name(m.away)}</span>`;
+html+=`<div style="display:flex;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:11px"><span style="color:var(--gold);font-weight:600;min-width:36px">${m.group}组</span><span style="flex:1"><img src="${flag(m.home)}" style="width:16px;height:12px;border-radius:1px;vertical-align:middle;margin-right:3px" loading="lazy" onerror="this.style.display='none'">${name(m.home)} <span style="color:var(--t3)">vs</span> ${name(m.away)}</span><span style="margin-left:6px">预测:<b style="color:var(--gold)">${recL(pick)}</b></span><span style="margin-left:8px">${statTag}</span></div>`;});plEl.innerHTML=html;}else{plc.style.display='none';}
+}
+
+// ===== INIT =====
+(function iF(){document.getElementById('filter-tabs').innerHTML=`<span class="ft__tab ft__tab--active" onclick="sF('all')">全部</span>`+'ABCDEFGHIJKL'.split('').map(l=>`<span class="ft__tab" onclick="sF('${l}')">${l}组</span>`).join('');})();
+window.sF=function(f){schedFilter=f;document.querySelectorAll('.ft__tab').forEach(t=>t.classList.toggle('ft__tab--active',t.textContent===(f==='all'?'全部':f+'组')));renderSchedule();};
+document.querySelectorAll('.tab-bar__item').forEach(i=>{i.addEventListener('click',()=>{document.querySelectorAll('.tab-bar__item').forEach(t=>t.classList.remove('tab-bar__item--active'));i.classList.add('tab-bar__item--active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('page--active'));activePage=i.dataset.page;document.getElementById('page-'+activePage).classList.add('page--active');if(activePage==='groups')renderGroups();if(activePage==='schedule')renderSchedule();if(activePage==='knockout')renderKnockout();if(activePage==='my')renderMy();});});
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+document.getElementById('gd-modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeGroup();});
+
+// ===== THEME SYSTEM =====
+let curTheme=localStorage.getItem('wc2026_theme')||'blue';
+function applyTheme(t){curTheme=t;localStorage.setItem('wc2026_theme',t);document.body.className=t==='red'?'th-red':t==='green'?'th-green':'';renderThemePicker();}
+function renderThemePicker(){document.getElementById('theme-picker').innerHTML=`<div class="theme-card${curTheme==='blue'?' theme-card--active':''}" onclick="applyTheme('blue')"><span class="theme-card__icon th-blue-icon">🏆</span><span style="display:block;margin-bottom:2px">荣耀球场</span><span style="font-size:9px;color:var(--t3)">经典深蓝</span></div><div class="theme-card${curTheme==='red'?' theme-card--active':''}" onclick="applyTheme('red')"><span class="theme-card__icon th-red-icon">🔥</span><span style="display:block;margin-bottom:2px">红色风暴</span><span style="font-size:9px;color:var(--t3)">热情白红</span></div><div class="theme-card${curTheme==='green'?' theme-card--active':''}" onclick="applyTheme('green')"><span class="theme-card__icon th-green-icon">⚽</span><span style="display:block;margin-bottom:2px">绿茵传奇</span><span style="font-size:9px;color:var(--t3)">清新白绿</span></div>`;}
+applyTheme(curTheme);
+renderKnockout();loadData();
+function showDisc(){document.getElementById('dsc-page').classList.add('dsc-page--active');}
+function hideDisc(){document.getElementById('dsc-page').classList.remove('dsc-page--active');}
+</script>
+</body>
+</html>
