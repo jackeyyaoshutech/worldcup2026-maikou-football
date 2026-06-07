@@ -1,0 +1,102 @@
+classDiagram
+    class Match {
+        +String _id
+        +String stage
+        +String group
+        +String home_team
+        +String away_team
+        +String home_flag
+        +String away_flag
+        +Date match_time
+        +String status
+        +Number home_score
+        +Number away_score
+        +Number home_win_prob
+        +Number draw_prob
+        +Number away_win_prob
+        +Number home_odds
+        +Number draw_odds
+        +Number away_odds
+        +String recommendation
+        +Boolean is_free
+    }
+
+    class User {
+        +String _id
+        +String nickname
+        +String avatar_url
+        +Boolean is_paid
+        +Date paid_at
+        +String transaction_id
+        +Date created_at
+    }
+
+    class Prediction {
+        +String _id
+        +String openid
+        +String match_id
+        +String prediction
+        +Boolean is_correct
+        +Date created_at
+    }
+
+    class CloudService {
+        +callFunction(name, data) Promise
+        +getDB() Database
+        +getTempFileURL(fileID) Promise
+    }
+
+    class AuthService {
+        +login() Promise~openid~
+        +getOpenid() String
+        +checkPaidStatus() Promise~Boolean~
+        +cacheUser(userInfo) void
+    }
+
+    class PaymentService {
+        +requestPayment(matchCount) Promise
+        +handlePayResult(result) Promise
+    }
+
+    class MatchListPage {
+        -Array matches
+        -String filter_stage
+        -String filter_date
+        -Boolean loading
+        +onLoad() void
+        +loadMatches(filter) Promise
+        +onFilterChange(e) void
+        +onMatchTap(e) void
+        +onPullDownRefresh() void
+    }
+
+    class MatchDetailPage {
+        -Object match
+        -Boolean isPaid
+        -Boolean isLocked
+        +onLoad(options) void
+        +loadDetail(matchId) Promise
+        +checkAccess() Boolean
+        +onPayTap() void
+    }
+
+    class MyPage {
+        -Object userInfo
+        -Number correctCount
+        -Number totalCount
+        +onLoad() void
+        +loadUserStats() Promise
+    }
+
+    MatchListPage --> CloudService : uses
+    MatchListPage --> AuthService : uses
+    MatchDetailPage --> CloudService : uses
+    MatchDetailPage --> AuthService : uses
+    MatchDetailPage --> PaymentService : uses
+    MyPage --> CloudService : uses
+    MyPage --> AuthService : uses
+    PaymentService --> CloudService : uses
+    AuthService --> CloudService : uses
+
+    Match "1" --> "0..*" Prediction : referenced by
+    User "1" --> "0..*" Prediction : owns

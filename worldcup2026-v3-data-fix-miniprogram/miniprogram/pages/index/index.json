@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "match-card": "../../components/match-card/match-card"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

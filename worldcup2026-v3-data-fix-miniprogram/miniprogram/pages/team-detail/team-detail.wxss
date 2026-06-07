@@ -1,0 +1,150 @@
+/* pages/team-detail/team-detail.wxss */
+/* 风格与首页/赛事信息页统一，使用全局 .card/.card-title 及 s-row/s-hd 表头模式 */
+
+/* === 球队头 === */
+.team-head {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 24rpx 0;
+}
+.td-flag {
+  width: 96rpx;
+  height: 68rpx;
+  border-radius: 10rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.3);
+  flex-shrink: 0;
+}
+.td-name {
+  font-size: 38rpx;
+  font-weight: 800;
+  color: var(--text);
+  display: block;
+}
+.td-meta {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 10rpx;
+  flex-wrap: wrap;
+}
+.td-tag {
+  font-size: 20rpx;
+  padding: 4rpx 14rpx;
+  background: var(--bg);
+  border: 2rpx solid var(--border);
+  border-radius: 16rpx;
+  color: var(--gold);
+}
+
+/* === 小组战绩 stats (复用全局 stat-grid/stat-item 模式) === */
+.td-stats {
+  display: flex;
+  gap: 12rpx;
+}
+.td-stat {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 8rpx;
+  background: var(--bg);
+  border-radius: 12rpx;
+  border: 2rpx solid var(--border);
+}
+.td-stat-v {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 800;
+  color: var(--text);
+}
+.td-stat-v.pts { color: var(--gold); }
+.td-stat-l {
+  display: block;
+  font-size: 18rpx;
+  color: var(--t3);
+  margin-top: 2rpx;
+}
+
+/* === 阵容/射手/纪律等通用标签容器 === */
+.tag-wrap {
+  display: flex;
+  gap: 10rpx;
+  flex-wrap: wrap;
+  flex: 1;
+}
+.tag-wrap .tag {
+  font-size: 22rpx;
+  padding: 8rpx 18rpx;
+  background: var(--bg);
+  border: 2rpx solid var(--border);
+  border-radius: 20rpx;
+  color: var(--text);
+}
+.tag-wrap .tag.gold {
+  background: rgba(200,165,94,0.08);
+  color: var(--gold);
+}
+
+/* === 阵容位置分类 === */
+.squad-pos {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  margin-bottom: 14rpx;
+}
+.squad-pos:last-child { margin-bottom: 0; }
+.sp-label {
+  font-size: 22rpx;
+  color: var(--t2);
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 80rpx;
+  padding-top: 6rpx;
+}
+
+/* === 教练 === */
+.coach-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--text);
+  display: block;
+}
+
+/* === 球队数据合并卡 === */
+.td-data-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 10rpx 0;
+  border-bottom: 2rpx solid var(--border);
+}
+.td-data-label {
+  font-size: 22rpx;
+  color: var(--t2);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.td-data-val {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* === 纪律/统计 (复用全局 stat-grid/stat-item 模式) === */
+/* td-stats / td-stat / td-stat-v / td-stat-l 已在上方定义 */
+
+/* === 赛程列表 (复用 knockout / group-detail 统一风格) === */
+.fixture { padding: 16rpx 0; border-bottom: 2rpx solid var(--border); }
+.fixture:last-child { border-bottom: none; }
+.fix-date { display: block; font-size: 18rpx; color: var(--t3); margin-bottom: 8rpx; }
+.fix-row { display: flex; align-items: center; gap: 6rpx; }
+.fix-side { width: 38%; display: flex; flex-direction: column; align-items: center; gap: 4rpx; }
+.fix-flag { width: 52rpx; height: 38rpx; border-radius: 4rpx; }
+.fix-name { font-size: 22rpx; font-weight: 600; text-align: center; color: var(--gold); }
+.fix-name.hl { color: var(--gold); }
+.fix-vs { text-align: center; min-width: 60rpx; }
+.fix-score { font-size: 28rpx; font-weight: 800; color: var(--text); }
+.fix-vs-txt { font-size: 22rpx; font-weight: 800; color: var(--gold); }
+.fix-pred { font-size: 18rpx; color: var(--gold); text-align: center; margin-top: 4rpx; }
+.fix-lock { text-align: center; font-size: 18rpx; color: var(--t2); margin-top: 4rpx; padding: 6rpx; background: rgba(200,165,94,0.04); border: 2rpx dashed rgba(200,165,94,0.15); border-radius: 8rpx; }
+
+/* === 空态 === */
+.empty { text-align: center; padding: 32rpx; color: var(--t3); font-size: 22rpx; }

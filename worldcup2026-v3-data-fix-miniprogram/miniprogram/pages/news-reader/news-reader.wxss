@@ -1,0 +1,5 @@
+.nr-loading, .nr-error { text-align: center; padding: 80rpx; color: var(--t3); font-size: 28rpx; }
+.nr-body { padding: 24rpx; }
+.nr-title { display: block; font-size: 34rpx; font-weight: 800; color: var(--text); margin-bottom: 24rpx; line-height: 1.4; }
+.nr-footer { text-align: center; padding: 32rpx; font-size: 22rpx; color: var(--t3); line-height: 1.8; }
+.nr-copy { display: block; color: var(--gold); margin-top: 8rpx; }

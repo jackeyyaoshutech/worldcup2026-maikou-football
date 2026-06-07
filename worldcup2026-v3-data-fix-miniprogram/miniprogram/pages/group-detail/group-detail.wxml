@@ -1,0 +1,79 @@
+<!--pages/group-detail/group-detail.wxml-->
+<view class="container {{themeClass}}">
+  <!-- 小组积分榜 -->
+  <view class="card">
+    <view class="card-title">{{group}}组 · 积分榜</view>
+    <view class="tbl-hd">
+      <text class="th th-rk">排名</text><text class="th th-tm">球队</text>
+      <text class="th th-n">场</text><text class="th th-n">胜</text><text class="th th-n">平</text><text class="th th-n">负</text>
+      <text class="th th-n">进球</text><text class="th th-n">失球</text><text class="th th-n">净胜</text>
+      <text class="th th-p">积分</text>
+    </view>
+    <block wx:for="{{standings}}" wx:key="code">
+      <view class="tbl-row">
+        <text class="td td-rk">{{index + 1}}</text>
+        <view class="td td-tm">
+          <image class="flg" src="{{item.flag}}" mode="aspectFill" lazy-load />
+          <text>{{item.name}}</text>
+        </view>
+        <text class="td td-n">{{item.gp}}</text><text class="td td-n">{{item.w}}</text><text class="td td-n">{{item.d}}</text><text class="td td-n">{{item.l}}</text>
+        <text class="td td-n">{{item.gf}}</text><text class="td td-n">{{item.ga}}</text><text class="td td-n">{{item.gd > 0 ? '+' : ''}}{{item.gd}}</text>
+        <text class="td td-p">{{item.pts}}</text>
+      </view>
+    </block>
+    <view class="tip">每组前两名 + 8个最佳第三名晋级32强</view>
+  </view>
+
+  <!-- 球队卡片 -->
+  <view class="card">
+    <view class="card-title">球队详情</view>
+    <block wx:for="{{teams}}" wx:key="code">
+      <view class="tcard" bindtap="onOpenTeam" data-t="{{item.code}}">
+        <view class="tc-top">
+          <image class="tc-flg" src="{{item.flag}}" mode="aspectFill" lazy-load />
+          <text class="tc-nm">{{item.name}}</text>
+          <text class="tc-go">详情 ›</text>
+        </view>
+        <!-- 第一行：主教练 + 进球球员（带进球数） -->
+        <view class="tc-row">
+          <text class="tcr-l">教练 {{item.coach || '暂无'}}</text>
+          <text wx:if="{{item.scorers}}" class="tcr-r">进球 {{item.scorers}}</text>
+        </view>
+        <!-- 第二行：黄/红牌纪律 + 伤病情况 -->
+        <view class="tc-row">
+          <text wx:if="{{item.yellows != null}}" class="tcr-l">黄{{item.yellows}} 红{{item.reds || 0}}</text>
+          <text wx:else class="tcr-l"></text>
+          <text wx:if="{{item.injuries}}" class="tcr-r" style="color:#e74c3c">伤停 {{item.injuries}}</text>
+          <text wx:elif="{{item.hasStats}}" class="tcr-r" style="color:var(--t2);font-size:20rpx">{{item.avgGF}}场均进 {{item.avgGA}}场均失 {{item.gdStr}}净胜</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 组内赛程 -->
+  <view class="card">
+    <view class="card-title">组内赛程</view>
+    <block wx:for="{{matches}}" wx:key="idx">
+      <view class="mitem" bindtap="onOpenMatch" data-idx="{{item.idx}}">
+        <text class="mi-date">{{item.date}} {{item.time}}</text>
+        <view class="mi-main">
+          <view class="mi-side">
+            <image class="mi-flg" src="{{item.homeFlag}}" mode="aspectFill" lazy-load />
+            <text class="mi-nm">{{item.homeName}}</text>
+          </view>
+          <view class="mi-vs">
+            <text wx:if="{{item.finished}}" class="mi-sc">{{item.homeScore}}:{{item.awayScore}}</text>
+            <text wx:else class="mi-txt">VS</text>
+          </view>
+          <view class="mi-side">
+            <image class="mi-flg" src="{{item.awayFlag}}" mode="aspectFill" lazy-load />
+            <text class="mi-nm">{{item.awayName}}</text>
+          </view>
+        </view>
+        <text class="mi-venue">{{item.venue}}</text>
+        <view wx:if="{{item.locked}}" class="mi-lock" bindtap="onPay">付费解锁查看预测</view>
+        <view wx:elif="{{!item.finished}}" class="mi-pred">预测：{{item.recLabel}} ({{item.hwp}}%/{{item.dp}}%/{{item.awp}}%)</view>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,30 @@
+<!-- pay-result.wxml - 支付结果页模板 -->
+<view class="container pay-result-page">
+  <view class="result-card card">
+    <!-- 结果图标 -->
+    <view class="result-icon">
+      <text class="result-icon__emoji">{{icon}}</text>
+    </view>
+
+    <!-- 结果标题 -->
+    <text class="result-title">{{title}}</text>
+
+    <!-- 结果描述 -->
+    <text class="result-desc">{{desc}}</text>
+
+    <!-- 操作按钮 -->
+    <view class="result-actions">
+      <button wx:if="{{success}}" class="btn-primary result-btn" bindtap="onGoHome">
+        查看赛程预测
+      </button>
+      <block wx:else>
+        <button class="btn-primary result-btn" bindtap="onRetry">
+          重新支付
+        </button>
+        <button class="btn-secondary result-btn" bindtap="onGoHome">
+          返回首页
+        </button>
+      </block>
+    </view>
+  </view>
+</view>

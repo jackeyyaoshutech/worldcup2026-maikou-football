@@ -1,0 +1,74 @@
+/* team-flag.wxss - 队旗/队名图标组件样式 */
+
+.team-flag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.team-flag__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #1a2d4a, #152238);
+  border: 2rpx solid var(--accent-gold);
+  box-shadow: 0 2rpx 8rpx rgba(212, 168, 67, 0.2);
+}
+
+/* 尺寸变体 */
+.team-flag--small .team-flag__icon {
+  width: 60rpx;
+  height: 60rpx;
+}
+
+.team-flag--small .team-flag__abbr {
+  font-size: 22rpx;
+}
+
+.team-flag--small .team-flag__name {
+  font-size: 22rpx;
+}
+
+.team-flag--medium .team-flag__icon {
+  width: 88rpx;
+  height: 88rpx;
+}
+
+.team-flag--medium .team-flag__abbr {
+  font-size: 30rpx;
+}
+
+.team-flag--medium .team-flag__name {
+  font-size: 26rpx;
+}
+
+.team-flag--large .team-flag__icon {
+  width: 120rpx;
+  height: 120rpx;
+}
+
+.team-flag--large .team-flag__abbr {
+  font-size: 40rpx;
+}
+
+.team-flag--large .team-flag__name {
+  font-size: 30rpx;
+}
+
+.team-flag__abbr {
+  font-weight: bold;
+  color: var(--accent-gold);
+  letter-spacing: 2rpx;
+}
+
+.team-flag__name {
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: center;
+  max-width: 180rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

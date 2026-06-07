@@ -1,0 +1,57 @@
+/* pages/knockout/knockout.wxss */
+
+/* 射手榜/助攻榜 */
+.s-hd { display: flex; align-items: center; padding: 6rpx 12rpx 12rpx; border-bottom: 3rpx solid rgba(200,165,94,0.2); }
+.s-row { display: flex; align-items: center; padding: 16rpx 12rpx; border-bottom: 2rpx solid var(--border); }
+.s-row:last-child { border-bottom: none; }
+.s-h-r { width: 12%; font-size: 18rpx; color: var(--t3); font-weight: 600; text-align: center; }
+.s-h-n { width: 26%; font-size: 18rpx; color: var(--t3); font-weight: 600; }
+.s-h-c { width: 38%; font-size: 18rpx; color: var(--t3); font-weight: 600; }
+.s-h-g { width: 24%; font-size: 18rpx; color: var(--t3); font-weight: 600; text-align: center; }
+.s-r { width: 12%; font-size: 24rpx; font-weight: 700; color: var(--t2); text-align: center; }
+.s-r.gold { color: var(--gold); }
+.s-n { width: 26%; font-size: 24rpx; font-weight: 500; color: var(--text); }
+.s-c { width: 38%; display: flex; align-items: center; gap: 8rpx; font-size: 20rpx; color: var(--t3); }
+.s-f { width: 32rpx; height: 24rpx; border-radius: 4rpx; flex-shrink: 0; }
+.s-g { width: 24%; font-size: 28rpx; font-weight: 800; color: var(--gold); text-align: center; }
+.s-g.green { color: var(--g1); }
+
+/* 48队排名表 — 参照首页groups格式 */
+.tr-hd { display: flex; align-items: center; padding: 6rpx 0 12rpx; border-bottom: 3rpx solid rgba(200,165,94,0.2); }
+.tr-row { display: flex; align-items: center; padding: 12rpx 0; border-bottom: 2rpx solid var(--border); font-size: 22rpx; }
+.tr-row:last-child { border-bottom: none; }
+.tr-h-r { width: 6%; font-size: 18rpx; color: var(--t3); text-align: center; font-weight: 600; }
+.tr-h-t { width: 24%; font-size: 18rpx; color: var(--t3); font-weight: 600; padding-left: 4rpx; }
+.tr-h-s { width: 8%; font-size: 18rpx; color: var(--t3); text-align: center; font-weight: 600; }
+.tr-h-p { width: 14%; font-size: 18rpx; color: var(--t3); text-align: center; font-weight: 600; }
+.tr-r { width: 6%; font-size: 20rpx; font-weight: 700; color: var(--t2); text-align: center; }
+.tr-r.r-gold { color: var(--gold); }
+.tr-t { width: 24%; display: flex; align-items: center; gap: 6rpx; font-size: 20rpx; font-weight: 500; color: var(--text); padding-left: 4rpx; }
+.tr-f { width: 28rpx; height: 20rpx; border-radius: 3rpx; flex-shrink: 0; }
+.tr-d { width: 8%; font-size: 20rpx; color: var(--t2); text-align: center; }
+.tr-p { width: 14%; font-size: 22rpx; font-weight: 800; color: var(--gold); text-align: center; }
+
+/* === 新闻列表 === */
+.news-item { padding: 20rpx 0; border-bottom: 2rpx solid var(--border); }
+.news-item:last-child { border-bottom: none; }
+.news-title { display: block; font-size: 28rpx; font-weight: 700; color: var(--text); line-height: 1.4; }
+.news-meta { display: flex; gap: 16rpx; margin-top: 8rpx; }
+.news-date { font-size: 20rpx; color: var(--t3); }
+.news-source { font-size: 20rpx; color: var(--gold); }
+.news-summary { display: block; font-size: 22rpx; color: var(--t2); margin-top: 8rpx; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* === 展开/收起 === */
+.expand-btn {
+  font-size: 24rpx;
+  color: var(--gold);
+  font-weight: 600;
+  padding: 8rpx 20rpx;
+  border: 2rpx solid rgba(200,165,94,0.3);
+  border-radius: 28rpx;
+}
+.empty {
+  text-align: center;
+  padding: 32rpx;
+  color: var(--t3);
+  font-size: 22rpx;
+}

@@ -1,0 +1,109 @@
+<!--pages/knockout/knockout.wxml-->
+<view class="container {{themeClass}}">
+  <view class="sec-title"><view class="sec-bar"></view>赛事信息</view>
+
+  <!-- 射手榜 -->
+  <view class="card">
+    <view class="card-title" style="display:flex;justify-content:space-between;align-items:center">
+      <text>射手榜</text>
+      <text wx:if="{{scorers.length > 5}}" class="expand-btn" bindtap="onToggleScorers">{{showFullScorers ? '收起' : '展开全部'}}</text>
+    </view>
+    <view wx:if="{{scorers.length === 0}}" class="empty">暂无数据 · 比赛开始后实时更新</view>
+    <view wx:else>
+      <view class="s-hd">
+        <text class="s-h-r">排名</text><text class="s-h-n">球员</text><text class="s-h-c">国家</text><text class="s-h-g">进球</text>
+      </view>
+      <block wx:for="{{displayedScorers}}" wx:key="player_id" wx:for-item="s">
+        <view class="s-row">
+          <text class="s-r {{s.rank <= 3 ? 'gold' : ''}}">{{s.rank}}</text>
+          <text class="s-n">{{s.name}}</text>
+          <view class="s-c" catchtap="onOpenTeam" data-team="{{s.team}}"><image class="s-f" src="{{s.flag}}" mode="aspectFill" lazy-load /><text>{{s.team}}</text></view>
+          <text class="s-g">{{s.goals}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 助攻榜 -->
+  <view class="card" style="margin-top:16rpx">
+    <view class="card-title" style="display:flex;justify-content:space-between;align-items:center">
+      <text>助攻榜</text>
+      <text wx:if="{{assister.length > 5}}" class="expand-btn" bindtap="onToggleAssists">{{showFullAssists ? '收起' : '展开全部'}}</text>
+    </view>
+    <view wx:if="{{assister.length === 0}}" class="empty">暂无数据 · 比赛开始后实时更新</view>
+    <view wx:else>
+      <view class="s-hd">
+        <text class="s-h-r">排名</text><text class="s-h-n">球员</text><text class="s-h-c">国家</text><text class="s-h-g">助攻</text>
+      </view>
+      <block wx:for="{{displayedAssists}}" wx:key="player_id" wx:for-item="s">
+        <view class="s-row">
+          <text class="s-r">{{s.rank}}</text>
+          <text class="s-n">{{s.name}}</text>
+          <view class="s-c" catchtap="onOpenTeam" data-team="{{s.team}}"><image class="s-f" src="{{s.flag}}" mode="aspectFill" lazy-load /><text>{{s.team}}</text></view>
+          <text class="s-g green">{{s.assists}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 小组领跑者 -->
+  <view class="card" style="margin-top:16rpx" wx:if="{{groupLeaders.length > 0}}">
+    <view class="card-title">小组领跑者</view>
+    <view style="display:flex;flex-wrap:wrap;gap:12rpx">
+      <block wx:for="{{groupLeaders}}" wx:key="group">
+        <view style="flex:1;min-width:44%;background:var(--card);border:2rpx solid var(--border);border-radius:14rpx;padding:16rpx">
+          <text style="font-size:22rpx;font-weight:800;color:var(--gold);display:block;margin-bottom:6rpx">{{item.group}}组</text>
+          <view style="display:flex;align-items:center;gap:8rpx">
+            <image src="{{item.flag}}" style="width:36rpx;height:26rpx;border-radius:4rpx" mode="aspectFill" lazy-load />
+            <text style="font-size:22rpx;font-weight:600;color:var(--text)">{{item.team}}</text>
+          </view>
+          <text style="font-size:18rpx;color:var(--t2);margin-top:4rpx;display:block">{{item.pts}}分 · {{item.gf || 0}}球</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 48队完整排名 -->
+  <view class="card" style="margin-top:16rpx">
+    <view class="card-title" style="display:flex;justify-content:space-between;align-items:center">
+      <text>全部48队排名</text>
+      <text wx:if="{{teamRanking.length > 10}}" class="expand-btn" bindtap="onToggleRanking">{{showFullRanking ? '收起' : '展开全部'}}</text>
+    </view>
+    <view wx:if="{{teamRanking.length === 0}}" class="empty">暂无数据 · 比赛开始后实时更新</view>
+    <view wx:else>
+      <view class="tr-hd">
+        <text class="tr-h-r">排名</text><text class="tr-h-t">球队</text>
+        <text class="tr-h-s">场</text><text class="tr-h-s">胜</text><text class="tr-h-s">平</text><text class="tr-h-s">负</text>
+        <text class="tr-h-s">进球</text><text class="tr-h-s">失球</text><text class="tr-h-s">净胜</text><text class="tr-h-p">积分</text>
+      </view>
+      <block wx:for="{{displayedRanking}}" wx:key="team" wx:for-item="t">
+        <view class="tr-row">
+          <text class="tr-r {{t.rank <= 3 ? 'r-gold' : ''}}">{{t.rank}}</text>
+          <view class="tr-t" catchtap="onOpenTeam" data-team="{{t.team}}"><image class="tr-f" src="{{t.flag}}" mode="aspectFill" lazy-load /><text>{{t.team}}</text></view>
+          <text class="tr-d">{{t.gp || 0}}</text><text class="tr-d">{{t.w || 0}}</text><text class="tr-d">{{t.d || 0}}</text><text class="tr-d">{{t.l || 0}}</text>
+          <text class="tr-d">{{t.gf || 0}}</text><text class="tr-d">{{t.ga || 0}}</text>
+          <text class="tr-d" style="font-weight:700">{{t.gd || 0}}</text>
+          <text class="tr-p">{{t.pts || 0}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 新闻列表 -->
+  <view class="card" style="margin-top:16rpx">
+    <view class="card-title" style="display:flex;justify-content:space-between;align-items:center">
+      <text>赛事新闻</text>
+      <text wx:if="{{newsList.length > 10}}" class="expand-btn" bindtap="onToggleNews">{{showFullNews ? '收起' : '展开全部'}}</text>
+    </view>
+    <block wx:for="{{displayedNews}}" wx:key="id">
+      <view class="news-item" bindtap="onOpenNews" data-id="{{item.id}}">
+        <text class="news-title">{{item.title}}</text>
+        <view class="news-meta">
+          <text class="news-date">{{item.date}}</text>
+          <text class="news-source">{{item.source}}</text>
+        </view>
+        <text class="news-summary">{{item.summary}}</text>
+      </view>
+    </block>
+  </view>
+</view>
