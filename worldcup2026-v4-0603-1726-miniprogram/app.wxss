@@ -1,0 +1,216 @@
+/* 页面基础变量（背景不跟随主题切换） */
+page {
+  background: #0b1422;
+  --bg: #0b1422;
+  --bg2: #101a2d;
+  --card: #131e35;
+  --cardh: #172647;
+  --text: #e2e8f4;
+  --t2: #7b8da6;
+  --t3: #4a5a78;
+  --gold: #c8a55e;
+  --goldL: #dbb96a;
+  --accent: #e8923a;
+  --g1: #2ecc71;
+  --g2: #e67e22;
+  --g3: #3498db;
+  --border: #1e3254;
+  --b2: #2a4070;
+  --gr1: #152038;
+  --gr2: #101a2d;
+  color: var(--text);
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+/* 红色主题 */
+.theme-red {
+  --bg: #faf5f0;
+  --bg2: #f0e8dd;
+  --card: #fff;
+  --cardh: #fdf8f2;
+  --text: #1a0a08;
+  --t2: #5c3a2a;
+  --t3: #8a6a50;
+  --gold: #c0392b;
+  --goldL: #e74c3c;
+  --accent: #d35400;
+  --border: #e0d0c0;
+  --b2: #d0bca8;
+  --gr1: #fff;
+  --gr2: #f8efe6;
+}
+
+/* 绿色主题 */
+.theme-green {
+  --bg: #f2f7f2;
+  --bg2: #e4efe4;
+  --card: #fff;
+  --cardh: #f8fcf8;
+  --text: #0a1a0a;
+  --t2: #3a5a3a;
+  --t3: #6a8a6a;
+  --gold: #1e8449;
+  --goldL: #27ae60;
+  --accent: #145a32;
+  --border: #c8dcc8;
+  --b2: #b0c8b0;
+  --gr1: #fff;
+  --gr2: #ecf5ec;
+}
+
+/* === Global Styles === */
+.container {
+  padding: 24rpx 20rpx 20rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: #0b1422;
+}
+
+/* Section Title */
+.sec-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--gold);
+  padding: 8rpx 0 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.sec-bar {
+  width: 8rpx;
+  height: 36rpx;
+  background: var(--gold);
+  border-radius: 4rpx;
+  display: inline-block;
+}
+
+/* Card Base */
+.card {
+  background: linear-gradient(180deg, var(--gr1), var(--gr2));
+  border: 2rpx solid var(--border);
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.card-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 20rpx;
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+/* Button */
+.btn {
+  background: linear-gradient(135deg, var(--gold), var(--accent));
+  color: #101a2d;
+  border: none;
+  border-radius: 40rpx;
+  padding: 16rpx 44rpx;
+  font-weight: 700;
+  font-size: 28rpx;
+  text-align: center;
+  display: inline-block;
+}
+.btn-block {
+  width: 100%;
+  padding: 22rpx;
+}
+.btn::after { border: none; }
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  width: 48rpx;
+  height: 48rpx;
+  border: 6rpx solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Date Divider */
+.date-divider {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 0 12rpx;
+  margin-bottom: 8rpx;
+}
+.date-divider-line {
+  flex: 1;
+  height: 2rpx;
+  background: var(--border);
+}
+.date-divider-text {
+  font-size: 24rpx;
+  color: var(--gold);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Filter Tabs */
+.filter-tabs {
+  display: flex;
+  gap: 8rpx;
+  padding: 4rpx 0 24rpx;
+  overflow-x: auto;
+  flex-wrap: wrap;
+}
+.filter-tab {
+  flex-shrink: 0;
+  padding: 8rpx 24rpx;
+  border-radius: 28rpx;
+  font-size: 24rpx;
+  background: var(--card);
+  color: var(--t2);
+  border: 2rpx solid var(--border);
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.filter-tab.active {
+  background: linear-gradient(135deg, var(--gold), var(--accent));
+  color: #101a2d;
+  border-color: var(--gold);
+  font-weight: 700;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 32rpx 0 16rpx;
+  font-size: 20rpx;
+  color: var(--t3);
+  line-height: 1.6;
+}
+
+/* Stat Grid */
+.stat-grid {
+  display: flex;
+  gap: 16rpx;
+}
+.stat-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 16rpx;
+  background: var(--card);
+  border-radius: 16rpx;
+  border: 2rpx solid var(--border);
+}
+.stat-val {
+  font-size: 48rpx;
+  font-weight: 800;
+  display: block;
+  color: var(--gold);
+}
+.stat-val.green { color: var(--g1); }
+.stat-label {
+  font-size: 20rpx;
+  color: var(--t2);
+  margin-top: 4rpx;
+}

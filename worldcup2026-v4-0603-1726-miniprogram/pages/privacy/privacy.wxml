@@ -1,0 +1,27 @@
+<!--pages/privacy/privacy.wxml-->
+<view class="container">
+  <view class="card">
+    <view class="card-title">隐私协议</view>
+    <view class="p-section">
+      <text class="p-title">一、信息收集</text>
+      <text>为了提供排行榜排名和奖品发放服务，我们收集以下信息：微信 OpenID、昵称、邮箱（选填）、手机号（选填）。</text>
+    </view>
+    <view class="p-section">
+      <text class="p-title">二、信息使用</text>
+      <text>昵称用于公开展示在预测排行榜中。邮箱和手机号仅用于获奖后联系，不会公开显示或用于其他用途。</text>
+    </view>
+    <view class="p-section">
+      <text class="p-title">三、信息存储</text>
+      <text>用户数据存储在微信云开发数据库中，由腾讯云提供安全保障。</text>
+    </view>
+    <view class="p-section">
+      <text class="p-title">四、用户权利</text>
+      <text>您可以随时修改或删除您的昵称及联系方式。如需删除账户，请联系客服微信。</text>
+    </view>
+    <view class="p-section">
+      <text class="p-title">五、免责声明</text>
+      <text>本应用所有赛事预测及信息仅供娱乐参考，不构成任何投注建议。一经支付解锁，无法退还。未成年人请在监护人指导下使用。</text>
+    </view>
+    <view class="p-footer">2026世界杯预测助手 · 保留最终解释权</view>
+  </view>
+</view>

@@ -1,0 +1,136 @@
+<!--pages/team-detail/team-detail.wxml-->
+<view class="container {{themeClass}}">
+  <view class="sec-title"><view class="sec-bar"></view>{{name}}</view>
+
+  <!-- 球队头 -->
+  <view class="card team-head">
+    <image class="td-flag" src="{{flag}}" mode="aspectFill" lazy-load />
+    <view class="td-info">
+      <text class="td-name">{{name}}</text>
+      <view class="td-meta">
+        <text class="td-tag">FIFA 排名 {{rank}}</text>
+        <text class="td-tag">{{confCN}}</text>
+        <text class="td-tag" wx:if="{{group}}">{{group}}组</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 小组战绩 -->
+  <view class="card" wx:if="{{standing}}">
+    <view class="card-title">{{group}}组 · 排名 {{standing.rank}}</view>
+    <view class="td-stats">
+      <view class="td-stat"><text class="td-stat-v">{{standing.gp}}</text><text class="td-stat-l">场次</text></view>
+      <view class="td-stat"><text class="td-stat-v">{{standing.w}}</text><text class="td-stat-l">胜</text></view>
+      <view class="td-stat"><text class="td-stat-v">{{standing.d}}</text><text class="td-stat-l">平</text></view>
+      <view class="td-stat"><text class="td-stat-v">{{standing.l}}</text><text class="td-stat-l">负</text></view>
+      <view class="td-stat"><text class="td-stat-v">{{standing.gf}}/{{standing.ga}}</text><text class="td-stat-l">进/失</text></view>
+      <view class="td-stat"><text class="td-stat-v pts">{{standing.pts}}</text><text class="td-stat-l">积分</text></view>
+    </view>
+  </view>
+
+  <!-- 球队数据（合并卡） -->
+  <view class="card">
+    <view class="card-title">球队数据</view>
+
+    <!-- 第一行：主教练 + 进球球员 -->
+    <view class="td-data-row">
+      <text class="td-data-label">主教练</text>
+      <text class="td-data-val">{{coach || '暂无数据'}}</text>
+    </view>
+    <view class="td-data-row" wx:if="{{scorerList.length > 0}}">
+      <text class="td-data-label">进球</text>
+      <view class="tag-wrap"><block wx:for="{{scorerList}}" wx:key="*this"><text class="tag gold">{{item}}</text></block></view>
+    </view>
+    <view class="td-data-row" wx:if="{{scorerList.length === 0 && !hasDiscipline}}">
+      <text class="td-data-label">进球</text>
+      <text class="td-data-val" style="color:var(--t3)">比赛开始后实时更新</text>
+    </view>
+
+    <!-- 第二行：伤停情况（含伤病 + 红黄牌） -->
+    <view class="td-data-row td-discipline">
+      <text class="td-data-label">伤停情况</text>
+      <view class="td-stats disc-grid" style="flex:1;gap:10rpx">
+
+        <!-- 红黄牌统计 -->
+        <view class="disc-card {{yellows > 0 || reds > 0 ? 'has-data' : ''}}">
+          <text class="disc-num red">{{reds}}</text>
+          <text class="disc-label">红牌</text>
+        </view>
+        <view class="disc-card {{yellows > 0 || reds > 0 ? 'has-data' : ''}}">
+          <text class="disc-num yellow">{{yellows}}</text>
+          <text class="disc-label">黄牌</text>
+        </view>
+
+        <!-- 伤病球员 -->
+        <view wx:if="{{injuryList.length > 0}}" class="disc-card inj-card" style="flex:2;align-items:flex-start;padding:10rpx 14rpx">
+          <text class="disc-label" style="font-size:18rpx;color:#e74c3c;margin-bottom:4rpx">伤病 {{injuryList.length}}人</text>
+          <view style="display:flex;flex-wrap:wrap;gap:6rpx">
+            <block wx:for="{{injuryList}}" wx:key="name">
+              <text class="inj-tag">{{item.name}}({{item.reason}})</text>
+            </block>
+          </view>
+        </view>
+
+        <!-- 停赛球员 -->
+        <view wx:elif="{{suspensionList.length > 0}}" class="disc-card sus-card" style="flex:2;align-items:flex-start;padding:10rpx 14rpx">
+          <text class="disc-label" style="font-size:18rpx;color:#e67e22;margin-bottom:4rpx">停赛 {{suspensionList.length}}人</text>
+          <view style="display:flex;flex-wrap:wrap;gap:6rpx">
+            <block wx:for="{{suspensionList}}" wx:key="name">
+              <text class="sus-tag">{{item.name}}</text>
+            </block>
+          </view>
+        </view>
+
+        <!-- 全员健康（无伤病无停赛无红黄牌） -->
+        <view wx:elif="{{!hasDiscipline && yellows === 0 && reds === 0}}" class="disc-card" style="flex:1">
+          <text class="td-stat-v" style="font-size:20rpx;color:var(--t3)">暂无伤停</text>
+          <text class="td-stat-l">全员健康</text>
+        </view>
+
+        <!-- 有红黄牌但无伤病停赛时显示统计 -->
+        <view wx:else class="disc-card" style="flex:1">
+          <text class="td-stat-v" style="font-size:20rpx;color:var(--t3)">无伤病停赛</text>
+          <text class="td-stat-l">纪律正常</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 核心阵容 -->
+  <view class="card">
+    <view class="card-title">核心阵容</view>
+    <view wx:if="{{squadGK && squadGK.length > 0}}">
+      <view class="squad-pos"><text class="sp-label">门将</text><view class="tag-wrap"><block wx:for="{{squadGK}}" wx:key="*this"><text class="tag gold">{{item}}</text></block></view></view>
+      <view class="squad-pos"><text class="sp-label">后卫</text><view class="tag-wrap"><block wx:for="{{squadDEF}}" wx:key="*this"><text class="tag">{{item}}</text></block></view></view>
+      <view class="squad-pos"><text class="sp-label">中场</text><view class="tag-wrap"><block wx:for="{{squadMID}}" wx:key="*this"><text class="tag">{{item}}</text></block></view></view>
+      <view class="squad-pos"><text class="sp-label">前锋</text><view class="tag-wrap"><block wx:for="{{squadFWD}}" wx:key="*this"><text class="tag">{{item}}</text></block></view></view>
+    </view>
+    <view wx:else class="empty">暂无数据</view>
+  </view>
+
+  <!-- 球队赛程 -->
+  <view class="card">
+    <view class="card-title">赛程</view>
+    <block wx:for="{{matches}}" wx:key="idx">
+      <view class="fixture" bindtap="onOpenMatch" data-idx="{{item.idx}}">
+        <text class="fix-date">{{item.date}} {{item.time}}</text>
+        <view class="fix-row">
+          <view class="fix-side">
+            <image class="fix-flag" src="{{item.homeFlag}}" mode="aspectFill" lazy-load />
+            <text class="fix-name {{code === item.home ? 'hl' : ''}}">{{item.homeName}}</text>
+          </view>
+          <view class="fix-vs">
+            <text wx:if="{{item.finished}}" class="fix-score">{{item.homeScore}}:{{item.awayScore}}</text>
+            <text wx:else class="fix-vs-txt">VS</text>
+          </view>
+          <view class="fix-side">
+            <image class="fix-flag" src="{{item.awayFlag}}" mode="aspectFill" lazy-load />
+            <text class="fix-name {{code === item.away ? 'hl' : ''}}">{{item.awayName}}</text>
+          </view>
+        </view>
+        <view wx:if="{{item.locked}}" class="fix-lock" bindtap="onPay">付费解锁查看预测</view>
+        <view wx:elif="{{!item.finished}}" class="fix-pred">预测：{{item.recLabel}} ({{item.hwp}}%/{{item.dp}}%/{{item.awp}}%)</view>
+      </view>
+    </block>
+  </view>
+</view>

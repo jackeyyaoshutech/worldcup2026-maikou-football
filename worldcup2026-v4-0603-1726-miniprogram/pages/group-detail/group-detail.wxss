@@ -1,0 +1,51 @@
+/* pages/group-detail/group-detail.wxss */
+
+.card {
+  background: linear-gradient(180deg, var(--gr1), var(--gr2));
+  border: 2rpx solid var(--border); border-radius: 20rpx;
+  padding: 24rpx; margin-bottom: 20rpx;
+}
+.card-title { font-size: 30rpx; font-weight: 700; color: var(--gold); margin-bottom: 16rpx; }
+
+/* Standings table — 列宽均衡 */
+.tbl-hd, .tbl-row { display: flex; align-items: center; }
+.tbl-hd { padding: 8rpx 4rpx 10rpx; border-bottom: 3rpx solid rgba(200,165,94,0.2); }
+.tbl-row { padding: 14rpx 4rpx; border-bottom: 2rpx solid var(--border); }
+.th, .td { font-size: 20rpx; color: var(--t3); text-align: center; }
+.th { font-weight: 600; }
+.td { font-size: 22rpx; color: var(--text); }
+.th-rk, .td-rk { width: 8%; }
+.th-tm, .td-tm { width: 26%; text-align: left; display: flex; align-items: center; gap: 10rpx; padding-left: 4rpx; font-weight: 500; }
+.th-n, .td-n { width: 8%; }
+.th-p, .td-p { width: 10%; font-weight: 700; color: var(--gold); }
+.flg { width: 36rpx; height: 26rpx; border-radius: 4rpx; flex-shrink: 0; }
+.tip { text-align: center; font-size: 18rpx; color: var(--t3); margin-top: 10rpx; }
+
+/* Team cards */
+.tcard {
+  background: linear-gradient(180deg, var(--gr1), var(--gr2));
+  border: 2rpx solid var(--border); border-radius: 16rpx;
+  padding: 18rpx; margin-bottom: 12rpx;
+}
+.tc-top { display: flex; align-items: center; gap: 14rpx; margin-bottom: 10rpx; }
+.tc-flg { width: 56rpx; height: 40rpx; border-radius: 6rpx; box-shadow: 0 2rpx 4rpx rgba(0,0,0,0.2); }
+.tc-nm { font-size: 26rpx; font-weight: 700; color: var(--text); flex: 1; }
+.tc-go { font-size: 20rpx; color: var(--gold); }
+.tc-row { display: flex; align-items: center; padding: 5rpx 0; }
+.tcr-l { font-size: 20rpx; color: var(--t2); flex: 1; }
+.tcr-r { font-size: 20rpx; color: var(--t2); text-align: right; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Match items */
+.mitem { padding: 14rpx 0; border-bottom: 2rpx solid var(--border); }
+.mitem:last-child { border-bottom: none; }
+.mi-date { font-size: 18rpx; color: var(--t3); display: block; margin-bottom: 6rpx; }
+.mi-main { display: flex; align-items: center; gap: 6rpx; }
+.mi-side { width: 38%; display: flex; flex-direction: column; align-items: center; gap: 4rpx; }
+.mi-flg { width: 52rpx; height: 38rpx; border-radius: 4rpx; border: 2rpx solid rgba(255,255,255,0.06); }
+.mi-nm { font-size: 22rpx; font-weight: 600; text-align: center; color: var(--gold); }
+.mi-vs { display: flex; align-items: center; justify-content: center; text-align: center; min-width: 60rpx; }
+.mi-sc { font-size: 28rpx; font-weight: 800; color: var(--text); }
+.mi-txt { font-size: 22rpx; font-weight: 800; color: var(--gold); }
+.mi-venue { display: block; text-align: center; font-size: 16rpx; color: var(--t3); margin-top: 4rpx; }
+.mi-pred { font-size: 18rpx; color: var(--gold); text-align: center; margin-top: 2rpx; }
+.mi-lock { text-align: center; font-size: 18rpx; color: var(--t2); margin-top: 6rpx; padding: 8rpx; background: rgba(200,165,94,0.04); border: 2rpx dashed rgba(200,165,94,0.15); border-radius: 10rpx; }

@@ -1,0 +1,19 @@
+<!--pages/news-detail/news-detail.wxml-->
+<view class="container {{themeClass}}">
+  <view class="nd-head">
+    <text class="nd-title">{{news.title}}</text>
+    <view class="nd-meta">
+      <text class="nd-date">{{news.date}}</text>
+      <text class="nd-source">{{news.source}}</text>
+    </view>
+  </view>
+
+  <view class="card nd-body">
+    <text class="nd-content">{{news.content}}</text>
+    <view wx:if="{{news.img || news.imgs.length > 0}}" class="nd-gallery">
+      <image wx:if="{{news.img}}" class="nd-img" src="{{news.img}}" mode="widthFix" lazy-load />
+      <image wx:for="{{news.imgs}}" wx:key="*this" class="nd-img" src="{{item}}" mode="widthFix" lazy-load />
+    </view>
+    <view wx:if="{{news.url}}" class="nd-source-link" bindtap="onOpenSource">查看原文</view>
+  </view>
+</view>

@@ -1,0 +1,12 @@
+<view class="container {{themeClass}}">
+  <view wx:if="{{loading}}" class="nr-loading">加载中...</view>
+  <view wx:elif="{{error}}" class="nr-error">{{error}}</view>
+  <view wx:else class="nr-body">
+    <text class="nr-title">{{title}}</text>
+    <rich-text nodes="{{html}}"></rich-text>
+  </view>
+  <view class="nr-footer">
+    <text>内容来源第三方网站，请以原文为准</text>
+    <text class="nr-copy" bindtap="onCopy">复制链接在浏览器中查看</text>
+  </view>
+</view>

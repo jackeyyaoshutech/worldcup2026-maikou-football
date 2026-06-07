@@ -1,0 +1,7 @@
+<!-- team-flag.wxml - 队旗/队名图标组件模板 -->
+<view class="team-flag {{sizeClass}}">
+  <view class="team-flag__icon">
+    <text class="team-flag__abbr">{{teamAbbr}}</text>
+  </view>
+  <text wx:if="{{showName}}" class="team-flag__name">{{teamName}}</text>
+</view>

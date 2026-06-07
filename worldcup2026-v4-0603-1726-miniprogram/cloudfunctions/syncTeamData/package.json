@@ -1,0 +1,7 @@
+{
+  "name": "syncTeamData",
+  "version": "1.0.0",
+  "description": "同步球队数据(战绩/教练/阵容)到 teams 集合",
+  "main": "index.js",
+  "dependencies": { "wx-server-sdk": "~2.6.3" }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "syncMatchData",
+  "version": "1.0.0",
+  "description": "每5分钟同步官方比赛数据（赛程/排名/射手榜）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "axios": "^1.6.0"
+  }
+}
